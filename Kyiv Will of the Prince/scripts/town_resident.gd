@@ -27,6 +27,9 @@ var _animation_timer := 0.0
 var _walk_frame := 0
 var _idle_frame := 0
 var _facing := "s"
+var patrol_points: Array[Vector2] = []
+var _patrol_index := 0
+var _patrol_home_point := Vector2.ZERO
 
 
 func setup(p_map: WorldMap, p_walk_cells: Array[Vector2i],
@@ -38,6 +41,12 @@ func setup(p_map: WorldMap, p_walk_cells: Array[Vector2i],
 	citizen_kind = p_kind
 	palette = p_palette
 	_random.seed = random.randi()
+
+
+func set_patrol_route(points: Array[Vector2], home_point: Vector2 = Vector2.ZERO) -> void:
+	patrol_points = points.duplicate()
+	_patrol_index = 0
+	_patrol_home_point = home_point
 
 
 func _ready() -> void:
@@ -81,6 +90,17 @@ func _process(delta: float) -> void:
 
 
 func _choose_next_destination() -> void:
+	if patrol_points.size() >= 2:
+		var attempts_patrol := patrol_points.size()
+		for _i in attempts_patrol:
+			var target_point: Vector2 = patrol_points[_patrol_index]
+			var is_home_stop := _patrol_home_point != Vector2.ZERO \
+					and _patrol_index == 0 and _random.randf() < 0.55
+			_patrol_index = (_patrol_index + 1) % patrol_points.size()
+			_destination = target_point
+			var next_state := ResidentState.GOING_HOME if is_home_stop else ResidentState.WALKING
+			if _set_route(_destination, next_state):
+				return
 	if not homes.is_empty() and _random.randf() < 0.24:
 		var home: Dictionary = homes[_random.randi_range(0, homes.size() - 1)]
 		var door_cell: Vector2i = home["door_cell"]
@@ -153,7 +173,7 @@ func _arrive_at_destination() -> void:
 	if state == ResidentState.GOING_HOME:
 		visible = false
 		state = ResidentState.INSIDE
-		_timer = _random.randf_range(18.0, 40.0)
+		_timer = _random.randf_range(8.0, 16.0)
 	else:
 		state = ResidentState.IDLE
 		_timer = _random.randf_range(0.8, 2.8)

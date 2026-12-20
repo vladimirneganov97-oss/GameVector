@@ -23,9 +23,9 @@ const ROUND_TOWER_RADIUS := WALL_THICKNESS * ROUND_TOWER_DIAMETER_RATIO * 0.5
 const ROUND_TOWER_DIAMETER := ROUND_TOWER_RADIUS * 2.0
 const SQUARE_TOWER_SIZE := ROUND_TOWER_DIAMETER
 const GATE_SUPPORT_DIAMETER := WALL_THICKNESS
-const GATE_BASE_WIDTH := WorldMap.TILE_SIZE * 1.5
+const GATE_BASE_WIDTH := WorldMap.TILE_SIZE * 2.16  # +20% ещё раз к ширине проёма ворот (итого ×1.44)
 const GATE_WIDTH := GATE_BASE_WIDTH * FORTIFICATION_SCALE
-const GATEHOUSE_DEPTH_CELLS := 2
+const GATEHOUSE_DEPTH_CELLS := 1  # плоские ворота: проём равен толщине стены
 const MIN_GATEHOUSE_SPAN := GATE_WIDTH + WALL_THICKNESS * 2.0
 const GATE_CLEARANCE := WALL_THICKNESS * 0.25
 const UPGRADE_COST := {"wood": 120, "stone": 80, "gold": 60}
@@ -296,14 +296,13 @@ static func _add_gatehouse_support_towers(map: WorldMap,
 		for tower in existing_supports:
 			tower["level"] = material_tier
 			tower["material_tier"] = material_tier
-			tower["collision_radius"] = FortificationSystem.SQUARE_TOWER_SIZE * 0.5
+			tower["collision_radius"] = FortificationSystem.WALL_THICKNESS * 0.5
 			_set_durability(tower, hp, STONE_ARMOR if material_tier \
 					== MaterialTier.STONE else WOOD_ARMOR)
 		return
 	var tangent: Vector2 = gatehouse["tangent"]
 	var side_offset := float(gatehouse["width"]) * 0.5 + WALL_THICKNESS * 0.5
-	var center: Vector2 = gatehouse["outer_center"].lerp(
-			gatehouse["inner_center"], 0.5)
+	var center: Vector2 = gatehouse["outer_center"]  # на линии стены, вровень с ней
 	for side: float in [-1.0, 1.0]:
 		var position := center + tangent * side * side_offset
 		map.towers.append({
@@ -311,7 +310,7 @@ static func _add_gatehouse_support_towers(map: WorldMap,
 			"world_position": position,
 			"kind": "square_wood",
 			"gate_support": true,
-			"collision_radius": SQUARE_TOWER_SIZE * 0.5,
+			"collision_radius": WALL_THICKNESS * 0.5,
 			"edge_index": edge_index,
 			"size": "large",
 			"level": material_tier,
@@ -463,7 +462,8 @@ static func _carve_gatehouse_tiles(map: WorldMap, gatehouse: Dictionary) -> void
 			inner - tangent * half_width, WorldMap.Tile.WALL, true)
 	_paint_line(map, inner + tangent * half_width,
 			inner + tangent * side_offset, WorldMap.Tile.WALL, true)
-	for cell: Vector2i in inner_cells:
+	# Дорожные «полосы» не должны затирать клетки ворот (при малой глубине они пересекаются).
+	for cell: Vector2i in outer_cells + inner_cells:
 		map.set_tile(cell.x, cell.y, WorldMap.Tile.GATE)
 
 

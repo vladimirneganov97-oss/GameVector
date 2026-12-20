@@ -608,6 +608,10 @@ func refresh_navigation_obstacles() -> void:
 			size
 		)
 	for cell in _fortification_navigation_cells:
+		var tile_x := floori(float(cell.x) / float(NAV_CELLS_PER_TILE))
+		var tile_y := floori(float(cell.y) / float(NAV_CELLS_PER_TILE))
+		if get_tile(tile_x, tile_y) == Tile.GATE:
+			continue
 		navigation_status_overrides[cell] = NavigationStatus.WALL
 	_invalidate_navigation()
 
@@ -668,7 +672,7 @@ func is_navigation_position_passable(
 				clampf(world_position.x, rect.position.x, rect.end.x),
 				clampf(world_position.y, rect.position.y, rect.end.y)
 			)
-			if world_position.distance_to(closest) <= safe_radius:
+			if world_position.distance_squared_to(closest) <= safe_radius * safe_radius:
 				return false
 	return true
 
@@ -1003,7 +1007,7 @@ func tower_entry_point(
 		outward = Vector2.DOWN
 	var side := -1.0 if inside else 1.0
 	return to_world(cell) + outward * side * (
-		TILE_SIZE * 0.75 + maxf(unit_radius, 0.0)
+		TILE_SIZE * 1.15 + maxf(unit_radius, 0.0)
 	)
 
 

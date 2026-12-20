@@ -1,6 +1,6 @@
 extends Node
 
-@export var enable_auto_test: bool = true
+@export var enable_auto_test: bool = false
 @export var action_interval: float = 0.20 # 5 действий в секунду
 @export var report_interval: float = 15.0 # Печатать промежуточный отчёт каждые 15 сек
 

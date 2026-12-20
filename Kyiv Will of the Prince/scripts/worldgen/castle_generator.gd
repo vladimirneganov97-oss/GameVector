@@ -6,7 +6,10 @@ const FortificationSystem = preload("res://scripts/worldgen/fortification_system
 const KIND_ROUND := "round_stone"
 const CASTLE_WALL_CLEARANCE := 1
 const GATE_TOWER_BUILDING_CLEARANCE := 3
-const GATEHOUSE_DEPTH := 7
+## Ворота стоят прямо в линии стены: глубина = одна клетка (две клетки ворот ≈ толщина стены).
+const GATEHOUSE_DEPTH := 1
+## Сколько рядов от ворот внутрь дорога идёт прямо, не ветвясь.
+const GATE_APPROACH_ROWS := 4
 const MIN_WALL_LENGTH_FOR_SQUARE_TOWER := FortificationSystem.SQUARE_TOWER_SIZE * 2.75
 const CHAPEL_SPRITE := "civic/chapel/slate"
 const CHAPEL_SIZE := Vector2i(4, 4)
@@ -24,7 +27,7 @@ const WAREHOUSE_SPRITES := [
 ]
 const WAREHOUSE_SIZE := Vector2i(5, 3)
 const WAREHOUSE_DOOR_X := 2
-const RESIDENTIAL_ROW_SPACING := 5
+const RESIDENTIAL_ROW_SPACING := 3
 const RESIDENTIAL_HOUSES := [
 	{"shape": "hut", "w": 2, "h": 2, "door_x": 1, "weight": 6},
 	{"shape": "house_3x2", "w": 3, "h": 2, "door_x": 1, "weight": 4},
@@ -136,17 +139,12 @@ func _build_player_castle(map: WorldMap, random: RandomNumberGenerator) -> void:
 			"armor": FortificationSystem.WOOD_ARMOR,
 			"collision_radius": FortificationSystem.ROUND_TOWER_DIAMETER * 0.5,
 		})
-	for tower_cell in _midpoint_wall_tower_cells(map):
-		var edge_index := FortificationSystem._nearest_edge(map,
-				map.to_world(tower_cell))
-		var vertices := map.castle_wall_vertices()
-		var edge_start := map.to_world(vertices[edge_index])
-		var edge_finish := map.to_world(vertices[(edge_index + 1) % vertices.size()])
-		var direction := (edge_finish - edge_start).normalized()
-		var edge_position := edge_start.lerp(edge_finish, 0.5)
+	for site in _square_tower_sites(map):
+		var tower_cell: Vector2i = site["cell"]
+		var edge_index := int(site["edge_index"])
 		map.towers.append({
 			"cell": tower_cell,
-			"world_position": edge_position,
+			"world_position": site["position"],
 			"kind": "square_wood",
 			"size": "large",
 			"edge_index": edge_index,
@@ -176,39 +174,66 @@ func _build_player_castle(map: WorldMap, random: RandomNumberGenerator) -> void:
 					if WorldMap.is_water_tile(tile) else WorldMap.Tile.ROAD)
 
 
-func _midpoint_wall_tower_cells(map: WorldMap) -> Array[Vector2i]:
-	var result: Array[Vector2i] = []
+## Квадратные башни: по одной по центру каждого свободного участка стены между круглыми башнями,
+## если участок достаточно длинный. На стене с воротами участков два — по обе стороны от ворот.
+func _square_tower_sites(map: WorldMap) -> Array[Dictionary]:
+	var sites: Array[Dictionary] = []
 	var vertices := map.castle_wall_vertices()
 	if vertices.size() < 3:
-		return result
-	var gate_edge := FortificationSystem._nearest_edge(map,
-			map.to_world(map.gate_cells[0]))
+		return sites
 	var wall_cells := map.castle_wall_cells()
+	var gate_center := Vector2.ZERO
+	var gate_edge := -1
+	if map.gate_cells.size() == 2:
+		gate_center = (map.to_world(map.gate_cells[0]) + map.to_world(map.gate_cells[1])) * 0.5
+		gate_edge = FortificationSystem._nearest_edge(map, gate_center)
+	# Внешний край опорной башни ворот: центр на (половина проёма + полтолщины стены), плюс её полразмера.
+	var gate_clear := FortificationSystem.GATE_WIDTH * 0.5 \
+			+ FortificationSystem.WALL_THICKNESS * 0.5 + FortificationSystem.SQUARE_TOWER_SIZE * 0.5
 	for edge_index in vertices.size():
-		if edge_index == gate_edge:
-			continue
 		var start := map.to_world(vertices[edge_index])
 		var finish := map.to_world(vertices[(edge_index + 1) % vertices.size()])
 		var edge := finish - start
-		if edge.length() < MIN_WALL_LENGTH_FOR_SQUARE_TOWER:
+		var length := edge.length()
+		if length <= 0.0:
 			continue
-		var midpoint := start.lerp(finish, 0.5)
-		var best_cell := Vector2i(-1, -1)
-		var best_distance := INF
-		for cell in wall_cells:
-			if result.has(cell) or vertices.has(cell):
+		var direction := edge / length
+		var spans: Array[Vector2] = []
+		if edge_index == gate_edge:
+			var gate_distance := clampf((gate_center - start).dot(direction), 0.0, length)
+			spans.append(Vector2(0.0, gate_distance - gate_clear))
+			spans.append(Vector2(gate_distance + gate_clear, length))
+		else:
+			spans.append(Vector2(0.0, length))
+		for span in spans:
+			var span_length := span.y - span.x
+			if span_length < MIN_WALL_LENGTH_FOR_SQUARE_TOWER:
 				continue
-			var point := map.to_world(cell)
-			var along := (point - start).dot(edge.normalized()) / edge.length()
-			if along < 0.35 or along > 0.65:
+			var position := start + direction * (span.x + span_length * 0.5)
+			var cell := _wall_cell_near(map, wall_cells, vertices, position, start, direction)
+			if cell.x < 0:
 				continue
-			var distance := point.distance_squared_to(midpoint)
-			if distance < best_distance:
-				best_cell = cell
-				best_distance = distance
-		if best_cell.x >= 0:
-			result.append(best_cell)
-	return result
+			sites.append({"cell": cell, "edge_index": edge_index, "position": position})
+	return sites
+
+
+## Ближайшая к точке клетка периметра, лежащая на нужной стороне (не соседней).
+func _wall_cell_near(map: WorldMap, wall_cells: Array[Vector2i], vertices: Array[Vector2i],
+		target: Vector2, edge_start: Vector2, direction: Vector2) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_distance := INF
+	var limit := float(WorldMap.TILE_SIZE) * 1.5
+	for cell in wall_cells:
+		if vertices.has(cell):
+			continue
+		var point := map.to_world(cell)
+		if absf((point - edge_start).cross(direction)) > limit:
+			continue
+		var distance := point.distance_squared_to(target)
+		if distance < best_distance:
+			best = cell
+			best_distance = distance
+	return best if best_distance <= limit * limit else Vector2i(-1, -1)
 
 
 func _gate_left_cell_candidates(map: WorldMap) -> Array[Vector2i]:
@@ -251,7 +276,7 @@ func _gatehouse_tower_cells(map: WorldMap) -> Array[Vector2i]:
 			+ map.to_world(map.gate_cells[1])) * 0.5
 	var inner_center := (map.to_world(map.inner_gate_cells[0])
 			+ map.to_world(map.inner_gate_cells[1])) * 0.5
-	var center := outer_center.lerp(inner_center, 0.5)
+	var center := outer_center  # воротные башни — на линии стены
 	var tangent := FortificationSystem._edge_direction(map,
 			FortificationSystem._nearest_edge(map, outer_center))
 	var cells: Array[Vector2i] = []
@@ -315,7 +340,7 @@ func _generate_residential_district(map: WorldMap, random: RandomNumberGenerator
 		if not has_neighboring_row:
 			residential_rows.append(row_y)
 
-	var house_count := random.randi_range(32, 40)
+	var house_count := random.randi_range(64, 80)
 	var placed := 0
 	for row_y in residential_rows:
 		if placed >= house_count:
@@ -361,7 +386,7 @@ func _generate_residential_district(map: WorldMap, random: RandomNumberGenerator
 				_add_house(map, cell, width, height, kind, roof,
 						door_cell, str(house["shape"]))
 				occupied.append(reserved_footprint)
-				next_allowed_x = cell.x + width + 2
+				next_allowed_x = cell.x + width + 1
 				placed += 1
 				break
 
@@ -433,33 +458,19 @@ func _wall_clearance_cells(wall_cells: Array[Vector2i]) -> Dictionary:
 	return blocked
 
 
+## Ворота — плоская воротная башня в линии стены. Никаких боковых стенок коридора и перемычек
+## (раньше они рисовались серым камнем и уводили ворота внутрь замка): остаются только клетки
+## под опорными башнями ворот, которые рисует сам спрайт барбакана.
 func _build_gatehouse(map: WorldMap) -> Array[Vector2i]:
 	var gatehouse_walls: Array[Vector2i] = []
 	if map.gate_cells.size() != 2:
 		return gatehouse_walls
-	var gate_y: int = map.gate_cells[0].y
-	var side_x := [map.gate_cells[0].x - 1, map.gate_cells[1].x + 1]
-	for depth in range(1, GATEHOUSE_DEPTH + 1):
-		for x in side_x:
-			var wall_cell := Vector2i(int(x), gate_y - depth)
-			if map.castle_contains_cell(wall_cell) \
-					and map.get_tile(wall_cell.x, wall_cell.y) \
-							in [WorldMap.Tile.COURTYARD, WorldMap.Tile.ROAD]:
-				map.set_tile(wall_cell.x, wall_cell.y, WorldMap.Tile.WALL)
-				gatehouse_walls.append(wall_cell)
-	var inner_gate_y: int = map.inner_gate_cells[0].y
-	for x in [map.gate_cells[0].x - 2, map.gate_cells[1].x + 2]:
-		var connector_cell := Vector2i(x, inner_gate_y)
-		if map.castle_contains_cell(connector_cell) \
-				and map.get_tile(connector_cell.x, connector_cell.y) \
-						in [WorldMap.Tile.COURTYARD, WorldMap.Tile.ROAD]:
-			map.set_tile(connector_cell.x, connector_cell.y, WorldMap.Tile.WALL)
-			gatehouse_walls.append(connector_cell)
 	for tower_cell in _gatehouse_tower_cells(map):
 		if map.castle_contains_cell(tower_cell) \
 				and map.get_tile(tower_cell.x, tower_cell.y) \
 						in [WorldMap.Tile.COURTYARD, WorldMap.Tile.ROAD]:
 			map.set_tile(tower_cell.x, tower_cell.y, WorldMap.Tile.WALL)
+			map.wall_geometry_cells[tower_cell] = true
 			gatehouse_walls.append(tower_cell)
 	return gatehouse_walls
 
@@ -473,11 +484,11 @@ func _generate_castle_roads(map: WorldMap, random: RandomNumberGenerator,
 		var main_cell := Vector2i(road_x, y)
 		if _set_castle_road(map, main_cell):
 			main_road_cells.append(main_cell)
-		if y == gate_y - 1:
+		if y == gate_y - GATEHOUSE_DEPTH - 1:
 			var other_gate_approach := Vector2i(map.gate_cells[1].x, y)
 			if _set_castle_road(map, other_gate_approach):
 				main_road_cells.append(other_gate_approach)
-		if y < gate_y - GATEHOUSE_DEPTH and y > bounds.position.y + 5 \
+		if y < gate_y - GATE_APPROACH_ROWS and y > bounds.position.y + 5 \
 				and random.randf() < 0.18:
 			var next_x := clampi(road_x + random.randi_range(-1, 1),
 					center.x - 2, center.x + 2)

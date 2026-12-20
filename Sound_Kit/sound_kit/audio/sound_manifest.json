@@ -1,0 +1,3869 @@
+{
+ "meta": {
+  "sample_rate": 44100,
+  "peak": 0.89,
+  "buses": [
+   "Ambience",
+   "Combat",
+   "Course",
+   "Music",
+   "Siege",
+   "Stinger",
+   "UI",
+   "World"
+  ],
+  "note": "rms_db — целевая громкость, уже вшита в файл; volume_db в игре держать 0"
+ },
+ "sounds": {
+  "ui_hover": {
+   "files": [
+    "ui/ui_hover.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:button/hover, ui:button_small/hover",
+   "use": "наведение на кнопку",
+   "stats": [
+    {
+     "dur": 0.04,
+     "peak_db": -16.1,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_click": {
+   "files": [
+    "ui/ui_click.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:button/*, ui:button_round/*, ui:button_icon/*",
+   "use": "нажатие кнопки",
+   "stats": [
+    {
+     "dur": 0.07,
+     "peak_db": -6.7,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_click_small": {
+   "files": [
+    "ui/ui_click_small.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:button_small/*, ui:checkbox/*, ui:radio/*",
+   "use": "малая кнопка, чекбокс",
+   "stats": [
+    {
+     "dur": 0.04,
+     "peak_db": -9.4,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_tab": {
+   "files": [
+    "ui/ui_tab.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:tab_top/*, tab_left/*, tab_right/*, tab_bottom/*",
+   "use": "переключение вкладки совета",
+   "stats": [
+    {
+     "dur": 0.09,
+     "peak_db": -7.4,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_open_panel": {
+   "files": [
+    "ui/ui_open_panel.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:panel/*, ui:ribbon/*",
+   "use": "открытие окна/совета",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -7.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_close_panel": {
+   "files": [
+    "ui/ui_close_panel.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/close",
+   "use": "закрытие окна",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -8.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_toggle_on": {
+   "files": [
+    "ui/ui_toggle_on.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:toggle/on",
+   "use": "переключатель вкл",
+   "stats": [
+    {
+     "dur": 0.12,
+     "peak_db": -11.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_toggle_off": {
+   "files": [
+    "ui/ui_toggle_off.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:toggle/off",
+   "use": "переключатель выкл",
+   "stats": [
+    {
+     "dur": 0.12,
+     "peak_db": -11.4,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_slider_tick": {
+   "files": [
+    "ui/ui_slider_tick.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:slider/*",
+   "use": "шаг ползунка",
+   "stats": [
+    {
+     "dur": 0.02,
+     "peak_db": -18.9,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_denied": {
+   "files": [
+    "ui/ui_denied.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/lock",
+   "use": "недоступно / не хватает ресурсов",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -13.1,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_confirm": {
+   "files": [
+    "ui/ui_confirm.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/check",
+   "use": "подтверждение, найм отряда",
+   "stats": [
+    {
+     "dur": 0.57,
+     "peak_db": -11.3,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_coin": {
+   "files": [
+    "ui/ui_coin_0.wav",
+    "ui/ui_coin_1.wav",
+    "ui/ui_coin_2.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/gold, icon/trade",
+   "use": "золото: трата/получение",
+   "stats": [
+    {
+     "dur": 0.45,
+     "peak_db": -10.5,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.45,
+     "peak_db": -10.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.45,
+     "peak_db": -10.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_food": {
+   "files": [
+    "ui/ui_food.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/food",
+   "use": "еда: получение",
+   "stats": [
+    {
+     "dur": 0.16,
+     "peak_db": -9.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_save": {
+   "files": [
+    "ui/ui_save.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/save",
+   "use": "сохранение",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -8.7,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_load": {
+   "files": [
+    "ui/ui_load.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/load",
+   "use": "загрузка",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -9.0,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_pause": {
+   "files": [
+    "ui/ui_pause.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/pause, pause_trade/*",
+   "use": "пауза",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -12.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_resume": {
+   "files": [
+    "ui/ui_resume.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/play",
+   "use": "снять паузу",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -12.5,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_countdown_tick": {
+   "files": [
+    "ui/ui_countdown_tick.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:bar/*",
+   "use": "тик таймера подготовки (последние 10 с)",
+   "stats": [
+    {
+     "dur": 0.08,
+     "peak_db": -11.1,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_countdown_final": {
+   "files": [
+    "ui/ui_countdown_final.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/fast",
+   "use": "конец подготовки",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -13.1,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_scroll_unroll": {
+   "files": [
+    "ui/ui_scroll_unroll.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "ui:scroll/*, icon/scroll",
+   "use": "свиток/окно события",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -8.4,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ui_seal_stamp": {
+   "files": [
+    "ui/ui_seal_stamp.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/crown, ui:badge/*",
+   "use": "печать: выбор варианта",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -5.7,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "sword_swing": {
+   "files": [
+    "combat/sword_swing_0.wav",
+    "combat/sword_swing_1.wav",
+    "combat/sword_swing_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/swordsman attack1, heavy_cavalry attack1",
+   "use": "замах мечом",
+   "stats": [
+    {
+     "dur": 0.2,
+     "peak_db": -10.3,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.2,
+     "peak_db": -10.2,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.2,
+     "peak_db": -10.0,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "sword_hit_flesh": {
+   "files": [
+    "combat/sword_hit_flesh_0.wav",
+    "combat/sword_hit_flesh_1.wav",
+    "combat/sword_hit_flesh_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/swordsman attack2, fx/hit/*",
+   "use": "удар по телу",
+   "stats": [
+    {
+     "dur": 0.16,
+     "peak_db": -6.6,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.16,
+     "peak_db": -6.4,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.16,
+     "peak_db": -7.0,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "sword_hit_shield": {
+   "files": [
+    "combat/sword_hit_shield_0.wav",
+    "combat/sword_hit_shield_1.wav",
+    "combat/sword_hit_shield_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "icon/shield, units/* hurt (блок)",
+   "use": "удар по щиту/доспеху",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -4.3,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -3.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -3.5,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "spear_thrust": {
+   "files": [
+    "combat/spear_thrust_0.wav",
+    "combat/spear_thrust_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/spearman attack1",
+   "use": "выпад копья",
+   "stats": [
+    {
+     "dur": 0.15,
+     "peak_db": -11.9,
+     "rms_db": -25.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.15,
+     "peak_db": -12.5,
+     "rms_db": -25.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "spear_hit": {
+   "files": [
+    "combat/spear_hit_0.wav",
+    "combat/spear_hit_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/spearman attack2",
+   "use": "попадание копья",
+   "stats": [
+    {
+     "dur": 0.13,
+     "peak_db": -7.8,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.13,
+     "peak_db": -7.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "militia_hit": {
+   "files": [
+    "combat/militia_hit_0.wav",
+    "combat/militia_hit_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/militia attack2",
+   "use": "удар ополченца",
+   "stats": [
+    {
+     "dur": 0.18,
+     "peak_db": -9.6,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.18,
+     "peak_db": -10.4,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "arrow_draw": {
+   "files": [
+    "combat/arrow_draw.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/archer attack0",
+   "use": "натяжка тетивы",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -16.8,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "arrow_shot": {
+   "files": [
+    "combat/arrow_shot_0.wav",
+    "combat/arrow_shot_1.wav",
+    "combat/arrow_shot_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/archer attack3, projectile/arrow",
+   "use": "выстрел из лука",
+   "stats": [
+    {
+     "dur": 0.25,
+     "peak_db": -6.5,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.25,
+     "peak_db": -7.8,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.25,
+     "peak_db": -6.6,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "arrow_hit_flesh": {
+   "files": [
+    "combat/arrow_hit_flesh_0.wav",
+    "combat/arrow_hit_flesh_1.wav",
+    "combat/arrow_hit_flesh_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "projectile/arrow, fx/hit/*",
+   "use": "стрела в тело",
+   "stats": [
+    {
+     "dur": 0.1,
+     "peak_db": -10.6,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.1,
+     "peak_db": -10.7,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.1,
+     "peak_db": -12.6,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "arrow_hit_wall": {
+   "files": [
+    "combat/arrow_hit_wall_0.wav",
+    "combat/arrow_hit_wall_1.wav",
+    "combat/arrow_hit_wall_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "projectile/arrow, structures:wall_*",
+   "use": "стрела в стену",
+   "stats": [
+    {
+     "dur": 0.12,
+     "peak_db": -6.5,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.12,
+     "peak_db": -9.4,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.12,
+     "peak_db": -9.0,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "arrow_hit_shield": {
+   "files": [
+    "combat/arrow_hit_shield_0.wav",
+    "combat/arrow_hit_shield_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "projectile/arrow, icon/shield",
+   "use": "стрела в щит",
+   "stats": [
+    {
+     "dur": 0.2,
+     "peak_db": -8.2,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.2,
+     "peak_db": -7.7,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "crossbow_shot": {
+   "files": [
+    "combat/crossbow_shot_0.wav",
+    "combat/crossbow_shot_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/crossbowman attack2, projectile/bolt",
+   "use": "выстрел арбалета",
+   "stats": [
+    {
+     "dur": 0.3,
+     "peak_db": -5.2,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.3,
+     "peak_db": -5.6,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "crossbow_reload": {
+   "files": [
+    "combat/crossbow_reload.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/crossbowman attack4",
+   "use": "ворот арбалета",
+   "stats": [
+    {
+     "dur": 0.77,
+     "peak_db": -9.0,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "bolt_hit": {
+   "files": [
+    "combat/bolt_hit_0.wav",
+    "combat/bolt_hit_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "projectile/bolt",
+   "use": "болт в цель",
+   "stats": [
+    {
+     "dur": 0.14,
+     "peak_db": -9.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.14,
+     "peak_db": -10.1,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "hurt_male": {
+   "files": [
+    "combat/hurt_male_0.wav",
+    "combat/hurt_male_1.wav",
+    "combat/hurt_male_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/* hurt0-1",
+   "use": "ранение",
+   "stats": [
+    {
+     "dur": 0.28,
+     "peak_db": -9.6,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.28,
+     "peak_db": -9.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.28,
+     "peak_db": -9.7,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "death_male": {
+   "files": [
+    "combat/death_male_0.wav",
+    "combat/death_male_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/* dead0-4",
+   "use": "смерть",
+   "stats": [
+    {
+     "dur": 0.7,
+     "peak_db": -5.5,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.7,
+     "peak_db": -4.8,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "footstep_grass": {
+   "files": [
+    "combat/footstep_grass_0.wav",
+    "combat/footstep_grass_1.wav",
+    "combat/footstep_grass_2.wav",
+    "combat/footstep_grass_3.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/* walk0,4 на terrain:ground/grass",
+   "use": "шаг по траве",
+   "stats": [
+    {
+     "dur": 0.09,
+     "peak_db": -17.5,
+     "rms_db": -32.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.09,
+     "peak_db": -18.9,
+     "rms_db": -32.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.09,
+     "peak_db": -19.2,
+     "rms_db": -32.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.09,
+     "peak_db": -17.8,
+     "rms_db": -32.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "footstep_stone": {
+   "files": [
+    "combat/footstep_stone_0.wav",
+    "combat/footstep_stone_1.wav",
+    "combat/footstep_stone_2.wav",
+    "combat/footstep_stone_3.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/* walk на wall/road",
+   "use": "шаг по камню",
+   "stats": [
+    {
+     "dur": 0.06,
+     "peak_db": -17.3,
+     "rms_db": -31.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.06,
+     "peak_db": -16.0,
+     "rms_db": -31.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.06,
+     "peak_db": -16.9,
+     "rms_db": -31.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.06,
+     "peak_db": -15.6,
+     "rms_db": -31.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "footstep_wood": {
+   "files": [
+    "combat/footstep_wood_0.wav",
+    "combat/footstep_wood_1.wav",
+    "combat/footstep_wood_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/* walk на bridge/*",
+   "use": "шаг по мосту",
+   "stats": [
+    {
+     "dur": 0.08,
+     "peak_db": -17.8,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.08,
+     "peak_db": -17.8,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.08,
+     "peak_db": -18.0,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horse_step": {
+   "files": [
+    "combat/horse_step_0.wav",
+    "combat/horse_step_1.wav",
+    "combat/horse_step_2.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/light_cavalry|heavy_cavalry walk",
+   "use": "шаг коня",
+   "stats": [
+    {
+     "dur": 0.09,
+     "peak_db": -14.8,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.09,
+     "peak_db": -14.8,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.09,
+     "peak_db": -14.8,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horse_gallop_loop": {
+   "files": [
+    "combat/horse_gallop_loop.ogg"
+   ],
+   "bus": "Combat",
+   "loop": true,
+   "textures": "units/*_cavalry walk (быстро)",
+   "use": "галоп (цикл)",
+   "stats": [
+    {
+     "dur": 1.2,
+     "peak_db": -11.6,
+     "rms_db": -26.0,
+     "loop_click": 0.0068,
+     "channels": 1
+    }
+   ]
+  },
+  "horse_neigh": {
+   "files": [
+    "combat/horse_neigh_0.wav",
+    "combat/horse_neigh_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/*_cavalry idle/hurt",
+   "use": "ржание",
+   "stats": [
+    {
+     "dur": 0.9,
+     "peak_db": -12.3,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.9,
+     "peak_db": -12.5,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "cavalry_impact": {
+   "files": [
+    "combat/cavalry_impact_0.wav",
+    "combat/cavalry_impact_1.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "units/heavy_cavalry attack2",
+   "use": "таран конницей",
+   "stats": [
+    {
+     "dur": 0.3,
+     "peak_db": -5.7,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.3,
+     "peak_db": -4.9,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "cart_creak_loop": {
+   "files": [
+    "world/cart_creak_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "units/supply_cart walk",
+   "use": "скрип повозки (цикл)",
+   "stats": [
+    {
+     "dur": 1.4,
+     "peak_db": -18.0,
+     "rms_db": -30.0,
+     "loop_click": 0.0034,
+     "channels": 1
+    }
+   ]
+  },
+  "cart_unload": {
+   "files": [
+    "world/cart_unload.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "units/supply_cart_empty, props:cart",
+   "use": "разгрузка обоза",
+   "stats": [
+    {
+     "dur": 0.35,
+     "peak_db": -10.8,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ram_hit": {
+   "files": [
+    "siege/ram_hit_0.wav",
+    "siege/ram_hit_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "siege/ram, gate_*",
+   "use": "таран бьёт",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -1.0,
+     "rms_db": -14.3,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.6,
+     "peak_db": -1.7,
+     "rms_db": -14.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ram_creak_loop": {
+   "files": [
+    "siege/ram_creak_loop.ogg"
+   ],
+   "bus": "Siege",
+   "loop": true,
+   "textures": "siege/ram",
+   "use": "скрип тарана",
+   "stats": [
+    {
+     "dur": 1.2,
+     "peak_db": -19.9,
+     "rms_db": -30.0,
+     "loop_click": 0.0007,
+     "channels": 1
+    }
+   ]
+  },
+  "catapult_release": {
+   "files": [
+    "siege/catapult_release_0.wav",
+    "siege/catapult_release_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "siege/catapult",
+   "use": "выстрел катапульты",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -1.0,
+     "rms_db": -15.1,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -1.0,
+     "rms_db": -15.7,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "trebuchet_release": {
+   "files": [
+    "siege/trebuchet_release_0.wav",
+    "siege/trebuchet_release_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "siege/trebuchet",
+   "use": "выстрел требюше",
+   "stats": [
+    {
+     "dur": 1.0,
+     "peak_db": -1.0,
+     "rms_db": -14.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 1.0,
+     "peak_db": -1.0,
+     "rms_db": -14.6,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "projectile_whoosh": {
+   "files": [
+    "siege/projectile_whoosh_0.wav",
+    "siege/projectile_whoosh_1.wav",
+    "siege/projectile_whoosh_2.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "projectile/stone|boulder",
+   "use": "полёт камня",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -14.0,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.6,
+     "peak_db": -13.4,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.6,
+     "peak_db": -13.8,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "boulder_impact_wall": {
+   "files": [
+    "siege/boulder_impact_wall_0.wav",
+    "siege/boulder_impact_wall_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "projectile/boulder, wall_damaged/*",
+   "use": "валун в стену",
+   "stats": [
+    {
+     "dur": 0.8,
+     "peak_db": -1.0,
+     "rms_db": -13.7,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.8,
+     "peak_db": -1.0,
+     "rms_db": -14.9,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "stone_impact": {
+   "files": [
+    "siege/stone_impact_0.wav",
+    "siege/stone_impact_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "projectile/stone",
+   "use": "камень",
+   "stats": [
+    {
+     "dur": 0.4,
+     "peak_db": -3.3,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.4,
+     "peak_db": -4.7,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "fireball_whoosh": {
+   "files": [
+    "siege/fireball_whoosh_0.wav",
+    "siege/fireball_whoosh_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "projectile/fireball|fire_arrow",
+   "use": "огненный снаряд",
+   "stats": [
+    {
+     "dur": 0.8,
+     "peak_db": -8.1,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.8,
+     "peak_db": -9.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "explosion": {
+   "files": [
+    "siege/explosion_0.wav",
+    "siege/explosion_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "fx/explosion/0-4",
+   "use": "взрыв",
+   "stats": [
+    {
+     "dur": 1.8,
+     "peak_db": -1.0,
+     "rms_db": -16.1,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 1.8,
+     "peak_db": -1.0,
+     "rms_db": -15.7,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "fire_loop": {
+   "files": [
+    "world/fire_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "fx/flame/0-3",
+   "use": "огонь (цикл)",
+   "stats": [
+    {
+     "dur": 2.7,
+     "peak_db": -12.0,
+     "rms_db": -30.0,
+     "loop_click": 0.0002,
+     "channels": 1
+    }
+   ]
+  },
+  "flame_burst": {
+   "files": [
+    "siege/flame_burst.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "fx/flame/*",
+   "use": "вспышка пламени",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -9.8,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "ladder_thud": {
+   "files": [
+    "siege/ladder_thud_0.wav",
+    "siege/ladder_thud_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "siege/ladder",
+   "use": "лестница прислонена",
+   "stats": [
+    {
+     "dur": 0.2,
+     "peak_db": -7.0,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.2,
+     "peak_db": -6.7,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "siege_tower_creak_loop": {
+   "files": [
+    "siege/siege_tower_creak_loop.ogg"
+   ],
+   "bus": "Siege",
+   "loop": true,
+   "textures": "siege/siege_tower",
+   "use": "скрип башни",
+   "stats": [
+    {
+     "dur": 1.7,
+     "peak_db": -16.9,
+     "rms_db": -28.0,
+     "loop_click": 0.0014,
+     "channels": 1
+    }
+   ]
+  },
+  "siege_tower_arrive": {
+   "files": [
+    "siege/siege_tower_arrive.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "siege/siege_tower",
+   "use": "башня у стены",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -4.7,
+     "rms_db": -16.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "wall_crumble": {
+   "files": [
+    "siege/wall_crumble_0.wav",
+    "siege/wall_crumble_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "structures:wall_damaged, wall_rubble",
+   "use": "обвал стены",
+   "stats": [
+    {
+     "dur": 1.33,
+     "peak_db": -1.0,
+     "rms_db": -15.6,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 1.27,
+     "peak_db": -1.0,
+     "rms_db": -15.8,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "gate_destroyed": {
+   "files": [
+    "siege/gate_destroyed.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "structures:gate_destroyed",
+   "use": "ворота выбиты",
+   "stats": [
+    {
+     "dur": 0.92,
+     "peak_db": -1.0,
+     "rms_db": -16.6,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "tower_collapse": {
+   "files": [
+    "siege/tower_collapse.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "structures:tower/ruined*",
+   "use": "падение башни",
+   "stats": [
+    {
+     "dur": 2.45,
+     "peak_db": -1.0,
+     "rms_db": -14.5,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "dust_puff": {
+   "files": [
+    "siege/dust_puff.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "fx/dust/0-3, fx/smoke/*",
+   "use": "пыль/дым",
+   "stats": [
+    {
+     "dur": 0.4,
+     "peak_db": -15.3,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "drum_war": {
+   "files": [
+    "siege/drum_war_0.wav",
+    "siege/drum_war_1.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "—",
+   "use": "боевой барабан (старт волны)",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -7.2,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -6.8,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "drum_war_low": {
+   "files": [
+    "siege/drum_war_low.wav"
+   ],
+   "bus": "Siege",
+   "loop": false,
+   "textures": "—",
+   "use": "низкий барабан (финал, генерал пал)",
+   "stats": [
+    {
+     "dur": 0.7,
+     "peak_db": -4.7,
+     "rms_db": -16.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horn_rus": {
+   "files": [
+    "stingers/horn_rus.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "props:banner/blue/*",
+   "use": "рог: старт волны (русская сторона)",
+   "stats": [
+    {
+     "dur": 3.16,
+     "peak_db": -9.4,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horn_rus_double": {
+   "files": [
+    "stingers/horn_rus_double.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "props:banner/blue/*",
+   "use": "два рога: волна отбита",
+   "stats": [
+    {
+     "dur": 3.2,
+     "peak_db": -9.6,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horn_pecheneg": {
+   "files": [
+    "stingers/horn_pecheneg.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "props:banner/red/*",
+   "use": "рог степи: приход печенегов",
+   "stats": [
+    {
+     "dur": 2.3,
+     "peak_db": -6.8,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "horn_victory": {
+   "files": [
+    "stingers/horn_victory.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "icon/trophy",
+   "use": "победа в волне",
+   "stats": [
+    {
+     "dur": 3.3,
+     "peak_db": -4.9,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "bell_alarm": {
+   "files": [
+    "stingers/bell_alarm.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "icon/tower, icon/siege",
+   "use": "набат: волна началась",
+   "stats": [
+    {
+     "dur": 4.16,
+     "peak_db": -8.7,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "bell_church_big": {
+   "files": [
+    "stingers/bell_church_big.ogg"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "buildings:civic/*",
+   "use": "большой колокол (Десятинная)",
+   "stats": [
+    {
+     "dur": 7.3,
+     "peak_db": -10.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "bell_small": {
+   "files": [
+    "ui/bell_small_0.wav",
+    "ui/bell_small_1.wav",
+    "ui/bell_small_2.wav"
+   ],
+   "bus": "UI",
+   "loop": false,
+   "textures": "icon/star",
+   "use": "малый колокольчик",
+   "stats": [
+    {
+     "dur": 1.76,
+     "peak_db": -9.2,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 1.79,
+     "peak_db": -10.7,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 1.75,
+     "peak_db": -8.4,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "bell_toll": {
+   "files": [
+    "stingers/bell_toll.ogg"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "icon/crown",
+   "use": "похоронный звон (Берестово)",
+   "stats": [
+    {
+     "dur": 12.39,
+     "peak_db": -8.9,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "gong_year": {
+   "files": [
+    "stingers/gong_year.wav"
+   ],
+   "bus": "Stinger",
+   "loop": false,
+   "textures": "icon/scroll",
+   "use": "удар гонга: смена года",
+   "stats": [
+    {
+     "dur": 4.2,
+     "peak_db": -6.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "campfire_loop": {
+   "files": [
+    "world/campfire_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "props:campfire/0-3",
+   "use": "костёр",
+   "stats": [
+    {
+     "dur": 2.7,
+     "peak_db": -12.7,
+     "rms_db": -32.0,
+     "loop_click": 0.0023,
+     "channels": 1
+    }
+   ]
+  },
+  "torch_loop": {
+   "files": [
+    "world/torch_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "props:torch/0-3",
+   "use": "факел",
+   "stats": [
+    {
+     "dur": 1.8,
+     "peak_db": -18.5,
+     "rms_db": -34.0,
+     "loop_click": 0.0046,
+     "channels": 1
+    }
+   ]
+  },
+  "banner_flap_loop": {
+   "files": [
+    "world/banner_flap_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "props:banner/*/0-3",
+   "use": "знамя на ветру",
+   "stats": [
+    {
+     "dur": 1.8,
+     "peak_db": -18.5,
+     "rms_db": -34.0,
+     "loop_click": 0.0015,
+     "channels": 1
+    }
+   ]
+  },
+  "well_bucket": {
+   "files": [
+    "world/well_bucket.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "city_props:street/well_*",
+   "use": "колодец",
+   "stats": [
+    {
+     "dur": 1.37,
+     "peak_db": -5.8,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "fountain_loop": {
+   "files": [
+    "world/fountain_loop.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "city_props:street/fountain/0-3",
+   "use": "фонтан",
+   "stats": [
+    {
+     "dur": 2.7,
+     "peak_db": -20.0,
+     "rms_db": -34.0,
+     "loop_click": 0.0005,
+     "channels": 1
+    }
+   ]
+  },
+  "anvil_hit": {
+   "files": [
+    "world/anvil_hit_0.wav",
+    "world/anvil_hit_1.wav",
+    "world/anvil_hit_2.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "city_props:goods/anvil, civilians/blacksmith work",
+   "use": "кузнец",
+   "stats": [
+    {
+     "dur": 0.8,
+     "peak_db": -6.1,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.8,
+     "peak_db": -5.4,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.8,
+     "peak_db": -5.2,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "hammer_wood": {
+   "files": [
+    "world/hammer_wood_0.wav",
+    "world/hammer_wood_1.wav",
+    "world/hammer_wood_2.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "civilians/builder work",
+   "use": "строитель",
+   "stats": [
+    {
+     "dur": 0.1,
+     "peak_db": -11.9,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.1,
+     "peak_db": -10.7,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.1,
+     "peak_db": -12.0,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "hoe_dig": {
+   "files": [
+    "world/hoe_dig_0.wav",
+    "world/hoe_dig_1.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "civilians/farmer work, terrain:ground/field/*",
+   "use": "земледелец",
+   "stats": [
+    {
+     "dur": 0.18,
+     "peak_db": -13.6,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.18,
+     "peak_db": -14.0,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "coin_jingle": {
+   "files": [
+    "world/coin_jingle.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "civilians/merchant work, city_props:street/stall/*",
+   "use": "купец",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -13.6,
+     "rms_db": -25.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "priest_bless": {
+   "files": [
+    "world/priest_bless.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "civilians/priest work",
+   "use": "священник благословляет",
+   "stats": [
+    {
+     "dur": 1.5,
+     "peak_db": -13.7,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "door_open": {
+   "files": [
+    "world/door_open.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "structures:door/0, gate_*",
+   "use": "дверь/ворота",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -11.1,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "crowd_murmur_loop": {
+   "files": [
+    "ambience/crowd_murmur_loop.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "civilians/*, city_props:street/*",
+   "use": "говор толпы",
+   "stats": [
+    {
+     "dur": 3.6,
+     "peak_db": -22.6,
+     "rms_db": -36.0,
+     "loop_click": 0.0009,
+     "channels": 1
+    }
+   ]
+  },
+  "crowd_cheer": {
+   "files": [
+    "world/crowd_cheer.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "—",
+   "use": "ликование",
+   "stats": [
+    {
+     "dur": 2.2,
+     "peak_db": -7.7,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "crowd_flee": {
+   "files": [
+    "world/crowd_flee.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "civilians/* (паника)",
+   "use": "жители бегут",
+   "stats": [
+    {
+     "dur": 2.5,
+     "peak_db": -9.4,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "cup_clink": {
+   "files": [
+    "world/cup_clink_0.wav",
+    "world/cup_clink_1.wav",
+    "world/cup_clink_2.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "city_props:goods/*",
+   "use": "кубки",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -11.6,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -11.1,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.5,
+     "peak_db": -11.8,
+     "rms_db": -26.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "spoon_clink": {
+   "files": [
+    "world/spoon_clink.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "—",
+   "use": "серебряные ложки (A4)",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -13.5,
+     "rms_db": -27.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "oar_splash": {
+   "files": [
+    "world/oar_splash.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "terrain:ford/*",
+   "use": "вёсла (путь из варяг в греки)",
+   "stats": [
+    {
+     "dur": 0.93,
+     "peak_db": -10.9,
+     "rms_db": -28.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "water_splash": {
+   "files": [
+    "world/water_splash_0.wav",
+    "world/water_splash_1.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "terrain:ford/*, reed/*",
+   "use": "всплеск воды",
+   "stats": [
+    {
+     "dur": 0.6,
+     "peak_db": -4.1,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 0.6,
+     "peak_db": -3.7,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "baptism_water": {
+   "files": [
+    "world/baptism_water.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "—",
+   "use": "крещение в Днепре",
+   "stats": [
+    {
+     "dur": 2.13,
+     "peak_db": -3.7,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "idol_fall": {
+   "files": [
+    "world/idol_fall.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "—",
+   "use": "Перун в Днепр",
+   "stats": [
+    {
+     "dur": 1.1,
+     "peak_db": -3.9,
+     "rms_db": -16.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "thunder": {
+   "files": [
+    "world/thunder_0.wav",
+    "world/thunder_1.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "—",
+   "use": "гром (Перун)",
+   "stats": [
+    {
+     "dur": 4.5,
+     "peak_db": -1.0,
+     "rms_db": -19.2,
+     "loop_click": null,
+     "channels": 1
+    },
+    {
+     "dur": 4.5,
+     "peak_db": -2.8,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "wheat_rustle": {
+   "files": [
+    "world/wheat_rustle.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "terrain:ground/field/3",
+   "use": "колосья",
+   "stats": [
+    {
+     "dur": 1.2,
+     "peak_db": -13.9,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "swords_clash_duel": {
+   "files": [
+    "combat/swords_clash_duel.wav"
+   ],
+   "bus": "Combat",
+   "loop": false,
+   "textures": "—",
+   "use": "поединок Кожемяки",
+   "stats": [
+    {
+     "dur": 2.75,
+     "peak_db": -1.6,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "kissel_bubble": {
+   "files": [
+    "world/kissel_bubble.ogg"
+   ],
+   "bus": "World",
+   "loop": true,
+   "textures": "—",
+   "use": "кисель в колодцах",
+   "stats": [
+    {
+     "dur": 2.7,
+     "peak_db": -13.7,
+     "rms_db": -32.0,
+     "loop_click": 0.0013,
+     "channels": 1
+    }
+   ]
+  },
+  "bridge_rumble": {
+   "files": [
+    "world/bridge_rumble.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "structures:bridge/*",
+   "use": "князь под мостом",
+   "stats": [
+    {
+     "dur": 1.98,
+     "peak_db": -10.1,
+     "rms_db": -24.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "wind_gust": {
+   "files": [
+    "world/wind_gust.wav"
+   ],
+   "bus": "World",
+   "loop": false,
+   "textures": "terrain:reed/*",
+   "use": "порыв ветра",
+   "stats": [
+    {
+     "dur": 2.97,
+     "peak_db": -14.6,
+     "rms_db": -30.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_day": {
+   "files": [
+    "ambience/amb_day.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "terrain:ground/grass",
+   "use": "день: ветер, птицы",
+   "stats": [
+    {
+     "dur": 15.0,
+     "peak_db": -18.9,
+     "rms_db": -38.0,
+     "loop_click": 0.0,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_night": {
+   "files": [
+    "ambience/amb_night.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "—",
+   "use": "ночь: сверчки",
+   "stats": [
+    {
+     "dur": 11.0,
+     "peak_db": -28.1,
+     "rms_db": -40.0,
+     "loop_click": 0.0092,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_steppe_wind": {
+   "files": [
+    "ambience/amb_steppe_wind.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "—",
+   "use": "степной ветер (печенеги)",
+   "stats": [
+    {
+     "dur": 15.0,
+     "peak_db": -19.8,
+     "rms_db": -34.0,
+     "loop_click": 0.0046,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_forest": {
+   "files": [
+    "ambience/amb_forest.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "props:tree/*",
+   "use": "лес, рощи (VP2, засеки)",
+   "stats": [
+    {
+     "dur": 15.0,
+     "peak_db": -20.0,
+     "rms_db": -38.0,
+     "loop_click": 0.0013,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_river": {
+   "files": [
+    "ambience/amb_river.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "terrain:reed/*, ford/*",
+   "use": "река",
+   "stats": [
+    {
+     "dur": 11.2,
+     "peak_db": -22.4,
+     "rms_db": -36.0,
+     "loop_click": 0.0016,
+     "channels": 1
+    }
+   ]
+  },
+  "amb_market": {
+   "files": [
+    "ambience/amb_market.ogg"
+   ],
+   "bus": "Ambience",
+   "loop": true,
+   "textures": "city_props:street/stall/*",
+   "use": "торг",
+   "stats": [
+    {
+     "dur": 11.4,
+     "peak_db": -20.0,
+     "rms_db": -36.0,
+     "loop_click": 0.0007,
+     "channels": 1
+    }
+   ]
+  },
+  "will_gain": {
+   "files": [
+    "course/will_gain.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: +Воля",
+   "use": "получена Воля",
+   "stats": [
+    {
+     "dur": 1.8,
+     "peak_db": -6.6,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "will_spend": {
+   "files": [
+    "course/will_spend.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: трата Воли",
+   "use": "потрачена Воля",
+   "stats": [
+    {
+     "dur": 0.98,
+     "peak_db": -9.3,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "focus_start": {
+   "files": [
+    "course/focus_start.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: запуск курса",
+   "use": "курс запущен",
+   "stats": [
+    {
+     "dur": 1.82,
+     "peak_db": -3.0,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "focus_complete": {
+   "files": [
+    "course/focus_complete.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: курс завершён",
+   "use": "курс завершён",
+   "stats": [
+    {
+     "dur": 2.75,
+     "peak_db": -3.4,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "focus_complete_big": {
+   "files": [
+    "course/focus_complete_big.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: великий курс",
+   "use": "великий курс завершён",
+   "stats": [
+    {
+     "dur": 5.77,
+     "peak_db": -2.9,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "focus_locked": {
+   "files": [
+    "course/focus_locked.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: узел закрыт",
+   "use": "узел недоступен",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -13.1,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "focus_exclusive_lock": {
+   "files": [
+    "course/focus_exclusive_lock.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: исключающий выбор",
+   "use": "выбор закрыл соседние узлы",
+   "stats": [
+    {
+     "dur": 0.62,
+     "peak_db": -3.8,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "event_open": {
+   "files": [
+    "course/event_open.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: окно ★",
+   "use": "окно события",
+   "stats": [
+    {
+     "dur": 2.2,
+     "peak_db": -4.3,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "event_choice": {
+   "files": [
+    "course/event_choice.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: кнопка выбора",
+   "use": "выбор варианта",
+   "stats": [
+    {
+     "dur": 0.22,
+     "peak_db": -6.8,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "event_close": {
+   "files": [
+    "course/event_close.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: закрытие ★",
+   "use": "окно закрыто",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -8.1,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_up_druzhina": {
+   "files": [
+    "course/axis_up_druzhina.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/sword",
+   "use": "Дружина ↑",
+   "stats": [
+    {
+     "dur": 1.08,
+     "peak_db": -3.9,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_down_druzhina": {
+   "files": [
+    "course/axis_down_druzhina.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/sword",
+   "use": "Дружина ↓",
+   "stats": [
+    {
+     "dur": 0.5,
+     "peak_db": -10.1,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_up_zemlya": {
+   "files": [
+    "course/axis_up_zemlya.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/food",
+   "use": "Земля ↑",
+   "stats": [
+    {
+     "dur": 1.2,
+     "peak_db": -4.9,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_down_zemlya": {
+   "files": [
+    "course/axis_down_zemlya.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/food",
+   "use": "Земля ↓",
+   "stats": [
+    {
+     "dur": 1.2,
+     "peak_db": -11.0,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_up_cerkov": {
+   "files": [
+    "course/axis_up_cerkov.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/star",
+   "use": "Церковь ↑",
+   "stats": [
+    {
+     "dur": 1.99,
+     "peak_db": -9.3,
+     "rms_db": -22.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "axis_down_cerkov": {
+   "files": [
+    "course/axis_down_cerkov.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "icon/star",
+   "use": "Церковь ↓",
+   "stats": [
+    {
+     "dur": 1.89,
+     "peak_db": -7.7,
+     "rms_db": -23.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "threshold_high": {
+   "files": [
+    "course/threshold_high.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: шкала ≥ 75",
+   "use": "порог высокий",
+   "stats": [
+    {
+     "dur": 2.49,
+     "peak_db": -5.8,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "threshold_crisis": {
+   "files": [
+    "course/threshold_crisis.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: шкала ≤ 25",
+   "use": "кризис шкалы",
+   "stats": [
+    {
+     "dur": 3.0,
+     "peak_db": -4.3,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "faith_pagan": {
+   "files": [
+    "course/faith_pagan.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VP1/V1",
+   "use": "выбор: Перун",
+   "stats": [
+    {
+     "dur": 3.0,
+     "peak_db": -1.0,
+     "rms_db": -18.3,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "faith_orthodox": {
+   "files": [
+    "course/faith_orthodox.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VO1",
+   "use": "выбор: православие",
+   "stats": [
+    {
+     "dur": 5.18,
+     "peak_db": -5.1,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "faith_latin": {
+   "files": [
+    "course/faith_latin.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VL1",
+   "use": "выбор: латинство (альт)",
+   "stats": [
+    {
+     "dur": 4.41,
+     "peak_db": -6.1,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "faith_islam": {
+   "files": [
+    "course/faith_islam.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VI1",
+   "use": "выбор: ислам (альт)",
+   "stats": [
+    {
+     "dur": 3.12,
+     "peak_db": -3.8,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "faith_judaism": {
+   "files": [
+    "course/faith_judaism.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VJ1",
+   "use": "выбор: иудаизм (альт)",
+   "stats": [
+    {
+     "dur": 3.03,
+     "peak_db": -3.6,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "feast_cheer": {
+   "files": [
+    "course/feast_cheer.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: C4, A4",
+   "use": "пир",
+   "stats": [
+    {
+     "dur": 2.5,
+     "peak_db": -2.5,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "tithe_coin": {
+   "files": [
+    "course/tithe_coin.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: VO2",
+   "use": "десятина",
+   "stats": [
+    {
+     "dur": 1.93,
+     "peak_db": -4.2,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "caravan_arrive": {
+   "files": [
+    "course/caravan_arrive.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: C3",
+   "use": "караван с юга",
+   "stats": [
+    {
+     "dur": 0.97,
+     "peak_db": -5.6,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "duel_start": {
+   "files": [
+    "course/duel_start.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: B4",
+   "use": "поединок: начало",
+   "stats": [
+    {
+     "dur": 2.68,
+     "peak_db": -5.4,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "duel_win": {
+   "files": [
+    "course/duel_win.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: B4",
+   "use": "поединок: победа",
+   "stats": [
+    {
+     "dur": 2.96,
+     "peak_db": -1.0,
+     "rms_db": -20.9,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "duel_lose": {
+   "files": [
+    "course/duel_lose.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: B4",
+   "use": "поединок: поражение",
+   "stats": [
+    {
+     "dur": 2.95,
+     "peak_db": -1.0,
+     "rms_db": -22.6,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "kissel_success": {
+   "files": [
+    "course/kissel_success.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: B3, ев. Белгород",
+   "use": "кисель: обман удался",
+   "stats": [
+    {
+     "dur": 3.0,
+     "peak_db": -6.3,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "kissel_fail": {
+   "files": [
+    "course/kissel_fail.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: B3, ев. Белгород",
+   "use": "кисель: провал",
+   "stats": [
+    {
+     "dur": 3.06,
+     "peak_db": -3.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "varangian_arrive": {
+   "files": [
+    "course/varangian_arrive.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "course: A1",
+   "use": "варяги пришли",
+   "stats": [
+    {
+     "dur": 1.8,
+     "peak_db": -1.4,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "epilogue_druzhina": {
+   "files": [
+    "course/epilogue_druzhina.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "эпилог",
+   "use": "эпилог: дружинный",
+   "stats": [
+    {
+     "dur": 4.37,
+     "peak_db": -4.1,
+     "rms_db": -18.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "epilogue_zemlya": {
+   "files": [
+    "course/epilogue_zemlya.wav"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "эпилог",
+   "use": "эпилог: земский",
+   "stats": [
+    {
+     "dur": 3.1,
+     "peak_db": -1.5,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "epilogue_cerkov": {
+   "files": [
+    "course/epilogue_cerkov.ogg"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "эпилог",
+   "use": "эпилог: церковный",
+   "stats": [
+    {
+     "dur": 6.44,
+     "peak_db": -7.5,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "epilogue_usobitsa": {
+   "files": [
+    "course/epilogue_usobitsa.ogg"
+   ],
+   "bus": "Course",
+   "loop": false,
+   "textures": "эпилог",
+   "use": "эпилог: усобица",
+   "stats": [
+    {
+     "dur": 8.4,
+     "peak_db": -6.9,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 1
+    }
+   ]
+  },
+  "mus_menu": {
+   "files": [
+    "music/mus_menu.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "ui:menu_parts",
+   "use": "главное меню",
+   "stats": [
+    {
+     "dur": 50.91,
+     "peak_db": -6.2,
+     "rms_db": -22.0,
+     "loop_click": 0.0725,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_build": {
+   "files": [
+    "music/mus_build.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "фаза подготовки",
+   "use": "подготовка к волне",
+   "stats": [
+    {
+     "dur": 45.71,
+     "peak_db": -6.3,
+     "rms_db": -23.0,
+     "loop_click": 0.0502,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_siege_a": {
+   "files": [
+    "music/mus_siege_a.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "фаза осады",
+   "use": "осада: 1–5 волны",
+   "stats": [
+    {
+     "dur": 38.4,
+     "peak_db": -6.7,
+     "rms_db": -21.0,
+     "loop_click": 0.0077,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_siege_b": {
+   "files": [
+    "music/mus_siege_b.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "фаза осады",
+   "use": "осада: 6–10 волны, финал",
+   "stats": [
+    {
+     "dur": 30.48,
+     "peak_db": -6.9,
+     "rms_db": -20.0,
+     "loop_click": 0.0208,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_steppe": {
+   "files": [
+    "music/mus_steppe.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "props:banner/red",
+   "use": "печенежские волны (5–8)",
+   "stats": [
+    {
+     "dur": 35.56,
+     "peak_db": -3.2,
+     "rms_db": -21.0,
+     "loop_click": 0.0006,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_pagan": {
+   "files": [
+    "music/mus_pagan.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "курс: V1/VP*",
+   "use": "язычество: Совет и меню курса",
+   "stats": [
+    {
+     "dur": 49.66,
+     "peak_db": -8.0,
+     "rms_db": -23.0,
+     "loop_click": 0.0012,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_orthodox": {
+   "files": [
+    "music/mus_orthodox.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "курс: VO*",
+   "use": "православие: Совет и меню курса",
+   "stats": [
+    {
+     "dur": 53.33,
+     "peak_db": -11.5,
+     "rms_db": -23.0,
+     "loop_click": 0.0052,
+     "channels": 2
+    }
+   ]
+  },
+  "mus_epilogue": {
+   "files": [
+    "music/mus_epilogue.ogg"
+   ],
+   "bus": "Music",
+   "loop": true,
+   "textures": "эпилог",
+   "use": "эпилог и титры",
+   "stats": [
+    {
+     "dur": 43.64,
+     "peak_db": -6.6,
+     "rms_db": -23.0,
+     "loop_click": 0.0783,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_victory": {
+   "files": [
+    "music/sting_victory.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "icon/trophy",
+   "use": "победа в кампании",
+   "stats": [
+    {
+     "dur": 6.55,
+     "peak_db": -2.0,
+     "rms_db": -19.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_defeat": {
+   "files": [
+    "music/sting_defeat.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "icon/skull",
+   "use": "поражение",
+   "stats": [
+    {
+     "dur": 9.52,
+     "peak_db": -3.5,
+     "rms_db": -20.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_year_pagan": {
+   "files": [
+    "music/sting_year_pagan.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "карточка года 980–987",
+   "use": "карточка года: язычество",
+   "stats": [
+    {
+     "dur": 6.54,
+     "peak_db": -3.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_year_faith": {
+   "files": [
+    "music/sting_year_faith.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "карточка года 986–992",
+   "use": "карточка года: выбор веры",
+   "stats": [
+    {
+     "dur": 6.62,
+     "peak_db": -5.5,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_year_frontier": {
+   "files": [
+    "music/sting_year_frontier.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "карточка года 995–1008",
+   "use": "карточка года: степной рубеж",
+   "stats": [
+    {
+     "dur": 6.7,
+     "peak_db": -5.0,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  },
+  "sting_year_late": {
+   "files": [
+    "music/sting_year_late.ogg"
+   ],
+   "bus": "Music",
+   "loop": false,
+   "textures": "карточка года 1010–1015",
+   "use": "карточка года: закат",
+   "stats": [
+    {
+     "dur": 6.53,
+     "peak_db": -3.2,
+     "rms_db": -21.0,
+     "loop_click": null,
+     "channels": 2
+    }
+   ]
+  }
+ },
+ "frame_events": {
+  "units": {
+   "swordsman": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    },
+    "attack": {
+     "13": "sword_swing",
+     "15": "sword_hit_flesh"
+    },
+    "hurt": {
+     "18": "hurt_male"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "spearman": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    },
+    "attack": {
+     "13": "spear_thrust",
+     "15": "spear_hit"
+    },
+    "hurt": {
+     "18": "hurt_male"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "militia": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    },
+    "attack": {
+     "14": "militia_hit"
+    },
+    "hurt": {
+     "18": "hurt_male"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "archer": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    },
+    "attack": {
+     "12": "arrow_draw",
+     "15": "arrow_shot"
+    },
+    "hurt": {
+     "18": "hurt_male"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "crossbowman": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    },
+    "attack": {
+     "14": "crossbow_shot",
+     "16": "crossbow_reload"
+    },
+    "hurt": {
+     "18": "hurt_male"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "light_cavalry": {
+    "walk": {
+     "4": "horse_step",
+     "6": "horse_step",
+     "8": "horse_step",
+     "10": "horse_step"
+    },
+    "attack": {
+     "13": "sword_swing",
+     "15": "sword_hit_flesh"
+    },
+    "hurt": {
+     "18": "horse_neigh"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "heavy_cavalry": {
+    "walk": {
+     "4": "horse_step",
+     "6": "horse_step",
+     "8": "horse_step",
+     "10": "horse_step"
+    },
+    "attack": {
+     "14": "cavalry_impact"
+    },
+    "hurt": {
+     "18": "horse_neigh"
+    },
+    "dead": {
+     "20": "death_male"
+    }
+   },
+   "supply_cart": {
+    "walk": {
+     "loop": "cart_creak_loop"
+    },
+    "dead": {
+     "20": "wall_crumble"
+    }
+   },
+   "supply_cart_empty": {
+    "walk": {
+     "loop": "cart_creak_loop"
+    }
+   }
+  },
+  "civilians": {
+   "blacksmith": {
+    "work": {
+     "14": "anvil_hit"
+    }
+   },
+   "builder": {
+    "work": {
+     "14": "hammer_wood"
+    }
+   },
+   "farmer": {
+    "work": {
+     "14": "hoe_dig"
+    }
+   },
+   "merchant": {
+    "work": {
+     "13": "coin_jingle"
+    }
+   },
+   "priest": {
+    "work": {
+     "13": "priest_bless"
+    }
+   },
+   "peasant_man": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    }
+   },
+   "peasant_woman": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    }
+   },
+   "child": {
+    "walk": {
+     "4": "footstep",
+     "8": "footstep"
+    }
+   }
+  },
+  "footstep_groups": {
+   "footstep": "footstep_grass | footstep_stone | footstep_wood по типу клетки под юнитом"
+  }
+ },
+ "fx_events": {
+  "fx/explosion/0": "explosion",
+  "fx/flame/0": "flame_burst",
+  "fx/hit/0": "sword_hit_flesh",
+  "fx/dust/0": "dust_puff",
+  "fx/smoke/0": "dust_puff"
+ },
+ "projectile_events": {
+  "projectile/arrow": {
+   "fire": "arrow_shot",
+   "hit_flesh": "arrow_hit_flesh",
+   "hit_wall": "arrow_hit_wall",
+   "hit_shield": "arrow_hit_shield"
+  },
+  "projectile/fire_arrow": {
+   "fire": "arrow_shot",
+   "fly": "fireball_whoosh",
+   "hit": "flame_burst"
+  },
+  "projectile/bolt": {
+   "fire": "crossbow_shot",
+   "hit": "bolt_hit"
+  },
+  "projectile/stone": {
+   "fire": "catapult_release",
+   "fly": "projectile_whoosh",
+   "hit": "stone_impact"
+  },
+  "projectile/boulder": {
+   "fire": "trebuchet_release",
+   "fly": "projectile_whoosh",
+   "hit": "boulder_impact_wall"
+  },
+  "projectile/fireball": {
+   "fire": "catapult_release",
+   "fly": "fireball_whoosh",
+   "hit": "explosion"
+  }
+ },
+ "siege_engine_events": {
+  "ram": {
+   "move_loop": "ram_creak_loop",
+   "hit": "ram_hit"
+  },
+  "catapult": {
+   "fire": "catapult_release"
+  },
+  "trebuchet": {
+   "fire": "trebuchet_release"
+  },
+  "siege_tower": {
+   "move_loop": "siege_tower_creak_loop",
+   "arrive": "siege_tower_arrive"
+  },
+  "ladder": {
+   "attach": "ladder_thud"
+  }
+ },
+ "structure_events": {
+  "wall_damaged": "wall_crumble",
+  "wall_rubble": "wall_crumble",
+  "gate_destroyed": "gate_destroyed",
+  "tower/ruined": "tower_collapse",
+  "tower/ruined_wood": "tower_collapse",
+  "ruins": "wall_crumble"
+ },
+ "prop_loops": {
+  "props/campfire": "campfire_loop",
+  "props/torch": "torch_loop",
+  "props/banner/blue": "banner_flap_loop",
+  "props/banner/red": "banner_flap_loop",
+  "city_props/street/fountain": "fountain_loop",
+  "city_props/street/well_bucket": "well_bucket",
+  "city_props/street/well_roofed": "well_bucket",
+  "terrain/reed": "amb_river",
+  "terrain/ford": "amb_river",
+  "city_props/street/stall": "amb_market"
+ },
+ "icon_ui": {
+  "icon/play": "ui_resume",
+  "icon/pause": "ui_pause",
+  "icon/fast": "ui_click",
+  "icon/gold": "ui_coin",
+  "icon/food": "ui_food",
+  "icon/save": "ui_save",
+  "icon/load": "ui_load",
+  "icon/lock": "ui_denied",
+  "icon/check": "ui_confirm",
+  "icon/close": "ui_close_panel",
+  "icon/sound_on": "ui_toggle_on",
+  "icon/sound_off": "ui_toggle_off",
+  "icon/settings": "ui_open_panel",
+  "icon/menu": "ui_open_panel",
+  "icon/scroll": "ui_scroll_unroll",
+  "icon/trophy": "horn_victory",
+  "icon/skull": "sting_defeat",
+  "icon/crown": "ui_seal_stamp"
+ },
+ "course_bindings": {
+  "engine": {
+   "will_gain": "will_gain",
+   "will_spend": "will_spend",
+   "focus_start": "focus_start",
+   "focus_complete": "focus_complete",
+   "focus_complete_big": "focus_complete_big",
+   "focus_locked": "focus_locked",
+   "exclusive_lock": "focus_exclusive_lock",
+   "event_open": "event_open",
+   "event_choice": "event_choice",
+   "event_close": "event_close",
+   "threshold_high": "threshold_high",
+   "threshold_crisis": "threshold_crisis"
+  },
+  "axis": {
+   "d": {
+    "up": "axis_up_druzhina",
+    "down": "axis_down_druzhina"
+   },
+   "z": {
+    "up": "axis_up_zemlya",
+    "down": "axis_down_zemlya"
+   },
+   "c": {
+    "up": "axis_up_cerkov",
+    "down": "axis_down_cerkov"
+   }
+  },
+  "year_card": {
+   "980-987": "sting_year_pagan",
+   "986-992": "sting_year_faith",
+   "995-1008": "sting_year_frontier",
+   "1010-1015": "sting_year_late",
+   "then": "gong_year"
+  },
+  "wave_start": {
+   "rus": [
+    "bell_alarm",
+    "drum_war",
+    "horn_rus"
+   ],
+   "pecheneg": [
+    "horn_pecheneg",
+    "drum_war"
+   ],
+   "final": [
+    "bell_alarm",
+    "drum_war_low",
+    "horn_rus_double"
+   ]
+  },
+  "wave_end": {
+   "repelled": [
+    "horn_rus_double"
+   ],
+   "victory_campaign": [
+    "horn_victory",
+    "sting_victory"
+   ],
+   "defeat": [
+    "sting_defeat"
+   ]
+  },
+  "music": {
+   "menu": "mus_menu",
+   "build": "mus_build",
+   "siege_waves_1_5": "mus_siege_a",
+   "siege_waves_6_10": "mus_siege_b",
+   "steppe_waves": "mus_steppe",
+   "council_pagan": "mus_pagan",
+   "council_orthodox": "mus_orthodox",
+   "epilogue": "mus_epilogue",
+   "note": "В Военном совете играет mus_pagan или mus_orthodox по выбранной вере; без выбора — mus_build. Печенежские волны: mus_steppe поверх amb_steppe_wind."
+  },
+  "ambience": {
+   "default": "amb_day",
+   "night_waves": "amb_night",
+   "steppe_waves": "amb_steppe_wind",
+   "forest_course": "amb_forest",
+   "with_ford_or_reed": "amb_river",
+   "with_stalls": "amb_market"
+  },
+  "focus": {
+   "root": [
+    "focus_complete",
+    "varangian_arrive"
+   ],
+   "A1": [
+    "varangian_arrive"
+   ],
+   "A2": [
+    "focus_complete",
+    "horn_rus"
+   ],
+   "A3": [
+    "focus_complete_big",
+    "catapult_release",
+    "ram_hit"
+   ],
+   "A4": [
+    "spoon_clink",
+    "cup_clink",
+    "feast_cheer"
+   ],
+   "A5": [
+    "focus_complete",
+    "horse_gallop_loop"
+   ],
+   "A6": [
+    "focus_complete_big",
+    "sword_hit_shield"
+   ],
+   "B1": [
+    "focus_complete",
+    "wind_gust"
+   ],
+   "B2": [
+    "focus_complete",
+    "hammer_wood"
+   ],
+   "B3": [
+    "focus_complete",
+    "hoe_dig",
+    "kissel_bubble"
+   ],
+   "B4": [
+    "duel_start",
+    "duel_win",
+    "duel_lose"
+   ],
+   "B5": [
+    "focus_complete",
+    "crowd_murmur_loop"
+   ],
+   "B6": [
+    "focus_complete_big",
+    "hammer_wood"
+   ],
+   "C1": [
+    "tithe_coin",
+    "cart_unload"
+   ],
+   "C2": [
+    "ui_coin",
+    "anvil_hit"
+   ],
+   "C3": [
+    "caravan_arrive",
+    "oar_splash"
+   ],
+   "C4": [
+    "feast_cheer",
+    "cup_clink"
+   ],
+   "C5": [
+    "focus_complete_big",
+    "coin_jingle"
+   ],
+   "D1": [
+    "focus_complete",
+    "horse_step"
+   ],
+   "D2": [
+    "focus_complete",
+    "ui_seal_stamp"
+   ],
+   "D3": [
+    "focus_complete",
+    "bell_small"
+   ],
+   "D4a": [
+    "coin_jingle"
+   ],
+   "D4b": [
+    "focus_complete",
+    "horse_neigh"
+   ],
+   "D5": [
+    "focus_complete",
+    "ui_seal_stamp"
+   ],
+   "V1": [
+    "faith_pagan",
+    "thunder"
+   ],
+   "V2": [
+    "gong_year",
+    "ui_scroll_unroll"
+   ],
+   "VP1": [
+    "faith_pagan",
+    "drum_war"
+   ],
+   "VP2": [
+    "amb_forest",
+    "wind_gust"
+   ],
+   "VO1": [
+    "faith_orthodox",
+    "baptism_water",
+    "idol_fall"
+   ],
+   "VO2": [
+    "bell_church_big",
+    "tithe_coin"
+   ],
+   "VO3": [
+    "bell_small",
+    "ui_scroll_unroll"
+   ],
+   "VI1": [
+    "faith_islam"
+   ],
+   "VJ1": [
+    "faith_judaism"
+   ],
+   "VL1": [
+    "faith_latin"
+   ]
+  },
+  "events": {
+   "ev_ransom": [
+    "event_open",
+    "coin_jingle",
+    "varangian_arrive"
+   ],
+   "ev_four_faiths": [
+    "event_open",
+    "gong_year"
+   ],
+   "ev_korsun": [
+    "event_open",
+    "catapult_release",
+    "wall_crumble"
+   ],
+   "ev_baptism": [
+    "baptism_water",
+    "bell_church_big"
+   ],
+   "ev_perun_dnieper": [
+    "idol_fall",
+    "thunder"
+   ],
+   "ev_kozhemyaka": [
+    "duel_start",
+    "swords_clash_duel"
+   ],
+   "ev_under_bridge": [
+    "bridge_rumble",
+    "horn_pecheneg",
+    "horse_gallop_loop"
+   ],
+   "ev_belgorod_kissel": [
+    "kissel_bubble",
+    "kissel_success",
+    "kissel_fail"
+   ],
+   "ev_bruno": [
+    "bell_small",
+    "horn_pecheneg"
+   ],
+   "ev_svyatopolk_plot": [
+    "threshold_crisis",
+    "drum_war_low"
+   ],
+   "ev_yaroslav_tribute": [
+    "event_open",
+    "horn_rus_double",
+    "drum_war_low"
+   ],
+   "ev_berestovo": [
+    "bell_toll",
+    "epilogue_*"
+   ],
+   "ev_feast": [
+    "feast_cheer"
+   ],
+   "ev_tithe": [
+    "tithe_coin"
+   ]
+  }
+ }
+}

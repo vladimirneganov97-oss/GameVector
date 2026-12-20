@@ -577,13 +577,15 @@ func _draw() -> void:
 ## ---------- Ворота: закрытые створки поверх карты ----------
 
 func set_gate_closed(closed: bool) -> void:
-	if world_map == null or world_map.gate_cells.is_empty():
+	if world_map == null:
 		return
 	world_map.set_gate_open(not closed)
 	for gatehouse: Dictionary in world_map.fortification_gatehouses:
 		gatehouse["open"] = not closed
-	gate_overlay.visible = false
-	inner_gate_overlay.visible = false
+	if gate_overlay != null:
+		gate_overlay.visible = false
+	if inner_gate_overlay != null:
+		inner_gate_overlay.visible = false
 	if fortification_renderer != null:
 		fortification_renderer.refresh()
 

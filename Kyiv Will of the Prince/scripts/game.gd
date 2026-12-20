@@ -27,8 +27,8 @@ const MAP_SIZES := [
 	Vector2i(192, 132),
 ]
 const UNIT_SPATIAL_CELL_SIZE := 128.0
-const UNIT_SPATIAL_REFRESH_INTERVAL := 0.12
-const MAX_UNIT_PATH_REQUESTS_PER_FRAME := 8
+const UNIT_SPATIAL_REFRESH_INTERVAL := 0.16
+const MAX_UNIT_PATH_REQUESTS_PER_FRAME := 4
 const UI_REFRESH_INTERVAL := 0.2
 ## Лимит пула переиспользуемых BattleUnit на пару «faction|kind»: погибшие
 ## юниты скрываются и переиспользуются spawn_unit вместо queue_free.
@@ -139,6 +139,9 @@ var course_aura_timer := 0.0
 var unit_spatial_timer := 0.0
 var ui_refresh_timer := 0.0
 var unit_spatial_hash: Dictionary = {}
+var _spatial_active_cells: Array[Vector2i] = []
+var active_units: Array[BattleUnit] = []
+var camera_visible_rect := Rect2()
 var _battle_unit_pool: Dictionary = {}  # «faction|kind» → Array[BattleUnit] (вне группы battle_units)
 var unit_path_requests: Array[int] = []
 var unit_path_request_head := 0
@@ -429,7 +432,10 @@ func get_units_near_into(position: Vector2, radius: float, results: Array,
 	var radius_squared := radius * radius
 	for cell_y in range(min_cell.y, max_cell.y + 1):
 		for cell_x in range(min_cell.x, max_cell.x + 1):
-			var cell_units: Array = unit_spatial_hash.get(Vector2i(cell_x, cell_y), [])
+			var key := Vector2i(cell_x, cell_y)
+			if not unit_spatial_hash.has(key):
+				continue
+			var cell_units: Array = unit_spatial_hash[key]
 			for unit in cell_units:
 				if not is_instance_valid(unit) or unit.v2_dying >= 0.0:
 					continue
@@ -439,18 +445,44 @@ func get_units_near_into(position: Vector2, radius: float, results: Array,
 					results.append(unit)
 
 
+func _update_camera_visible_rect() -> void:
+	if camera == null:
+		camera_visible_rect = Rect2()
+		return
+	var vp_size := get_viewport_rect().size
+	var inv_zoom := Vector2(1.0 / maxf(camera.zoom.x, 0.01), 1.0 / maxf(camera.zoom.y, 0.01))
+	var half_size := vp_size * inv_zoom * 0.5 + Vector2(160.0, 160.0)
+	var center := camera.get_screen_center_position()
+	camera_visible_rect = Rect2(center - half_size, half_size * 2.0)
+
+
 func _refresh_unit_spatial_hash() -> void:
-	unit_spatial_hash.clear()
-	for unit in get_tree().get_nodes_in_group("battle_units"):
-		if not unit is BattleUnit or not is_instance_valid(unit) or unit.v2_dying >= 0.0:
+	for cell_key in _spatial_active_cells:
+		var bucket: Array = unit_spatial_hash[cell_key]
+		bucket.clear()
+	_spatial_active_cells.clear()
+	if active_units.is_empty():
+		for node in get_tree().get_nodes_in_group("battle_units"):
+			if node is BattleUnit and is_instance_valid(node) and node.v2_dying < 0.0:
+				active_units.append(node)
+	for i in range(active_units.size() - 1, -1, -1):
+		var unit: BattleUnit = active_units[i]
+		if not is_instance_valid(unit) or unit.in_object_pool or unit.v2_dying >= 0.0:
+			active_units.remove_at(i)
 			continue
 		var cell := Vector2i(
 			floori(unit.global_position.x / UNIT_SPATIAL_CELL_SIZE),
 			floori(unit.global_position.y / UNIT_SPATIAL_CELL_SIZE)
 		)
-		var cell_units: Array = unit_spatial_hash.get(cell, [])
-		cell_units.append(unit)
-		unit_spatial_hash[cell] = cell_units
+		var bucket: Array
+		if unit_spatial_hash.has(cell):
+			bucket = unit_spatial_hash[cell]
+		else:
+			bucket = []
+			unit_spatial_hash[cell] = bucket
+		if bucket.is_empty():
+			_spatial_active_cells.append(cell)
+		bucket.append(unit)
 
 
 func on_wagon_arrived(food: float) -> void:
@@ -650,15 +682,37 @@ func _spawn_town_residents() -> void:
 		"builder",
 		"priest",
 	]
-	var resident_count := clampi(homes.size() + 2, 8, 12)
+	var landmarks: Array[Vector2] = []
+	for building in world_map.buildings:
+		var b_kind: String = str(building.get("kind", ""))
+		if b_kind in ["chapel", "warehouse"] and building.has("door_cell"):
+			var l_cell: Vector2i = building["door_cell"]
+			if world_map.is_cell_passable(l_cell, gate_open):
+				landmarks.append(world_map.to_world(l_cell))
+	var road_cells: Array[Vector2i] = []
+	for cell in walk_cells:
+		if world_map.get_tile(cell.x, cell.y) == WorldMap.Tile.ROAD:
+			road_cells.append(cell)
+	var resident_count := clampi(homes.size() + 2, 12, 18)
 	for index in resident_count:
 		var resident = TownResidentScene.instantiate()
-		var kind: String = resident_kinds[resident_random.randi_range(0, resident_kinds.size() - 1)]
+		var kind: String = resident_kinds[index % resident_kinds.size()]
 		var palette: String = ["a", "b", "c", "d"][resident_random.randi_range(0, 3)]
 		resident.call("setup", world_map, walk_cells, homes, kind, palette, resident_random)
-		resident.position = world_map.to_world(
-			walk_cells[resident_random.randi_range(0, walk_cells.size() - 1)]
-		)
+		var home_dict: Dictionary = homes[index % homes.size()]
+		var home_world: Vector2 = world_map.to_world(home_dict["door_cell"])
+		var patrol: Array[Vector2] = [home_world]
+		if not landmarks.is_empty():
+			patrol.append(landmarks[index % landmarks.size()])
+		if not road_cells.is_empty():
+			patrol.append(world_map.to_world(road_cells[(index * 7) % road_cells.size()]))
+			patrol.append(world_map.to_world(road_cells[(index * 13 + 3) % road_cells.size()]))
+		elif walk_cells.size() >= 2:
+			patrol.append(world_map.to_world(walk_cells[(index * 11) % walk_cells.size()]))
+		if patrol.size() < 2:
+			patrol.append(world_map.to_world(walk_cells[resident_random.randi_range(0, walk_cells.size() - 1)]))
+		resident.call("set_patrol_route", patrol, home_world)
+		resident.position = home_world
 		add_child(resident)
 
 
@@ -688,6 +742,8 @@ func spawn_unit(kind: StringName, faction: StringName, position: Vector2) -> Bat
 	if not unit.died.is_connected(_on_battle_unit_died):
 		unit.died.connect(_on_battle_unit_died)
 	unit.add_to_group("battle_units")
+	if not active_units.has(unit):
+		active_units.append(unit)
 	unit_spatial_timer = 0.0
 	return unit
 
@@ -706,6 +762,7 @@ func recycle_battle_unit(unit: BattleUnit) -> void:
 	if pool.size() >= BATTLE_UNIT_POOL_LIMIT_PER_KIND:
 		unit.queue_free()
 		return
+	active_units.erase(unit)
 	unit.prepare_for_pool()
 	pool.append(unit)
 	_battle_unit_pool[pool_key] = pool
@@ -726,10 +783,11 @@ func _pop_pooled_unit(faction: StringName, kind: StringName) -> BattleUnit:
 
 func get_defender_unit_counts() -> Dictionary:
 	var counts: Dictionary = {}
-	for node in get_tree().get_nodes_in_group("battle_units"):
-		if not is_instance_valid(node) or not node is BattleUnit:
+	for i in range(active_units.size() - 1, -1, -1):
+		var unit: BattleUnit = active_units[i]
+		if not is_instance_valid(unit) or unit.in_object_pool:
+			active_units.remove_at(i)
 			continue
-		var unit := node as BattleUnit
 		if unit.faction != &"defender" or unit.v2_dying >= 0.0:
 			continue
 		counts[unit.unit_kind] = int(counts.get(unit.unit_kind, 0)) + 1
@@ -804,6 +862,8 @@ func recycle_ranged_projectile(projectile: ArrowProjectile) -> void:
 
 func toggle_gate() -> void:
 	gate_open = not gate_open
+	if world_map != null:
+		FortificationSystem.set_gates_open(world_map, gate_open)
 	if map_renderer != null:
 		map_renderer.set_gate_closed(not gate_open)
 	_refresh_gate_hud_context()
@@ -1078,6 +1138,7 @@ func _count_kind(kind: StringName) -> int:
 
 
 func _process(delta: float) -> void:
+	_update_camera_visible_rect()
 	_process_unit_path_requests()
 	elapsed_time += delta
 	unit_spatial_timer -= delta

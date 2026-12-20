@@ -15,9 +15,9 @@ const STONE_GATEHOUSE_TEXTURE: Texture2D = preload(
 
 const FORTIFICATION_Z_INDEX := -8
 const WALLS_Z_INDEX := 0
-const GATES_Z_INDEX := 1
+const GATES_Z_INDEX := 10  # эффективный Z = 2: скрывает наземных юнитов (Z=0, 1) под аркой
 const TOWERS_Z_INDEX := 2
-const SELECTION_Z_INDEX := 3
+const SELECTION_Z_INDEX := 11  # эффективный Z = 3: рамка выделения поверх ворот
 const LAYER_PARTS := [0, 1, 2, 3]
 const LAYER_NAMES := ["Walls", "Gates", "Towers", "Selection"]
 const LAYER_Z_INDICES := [

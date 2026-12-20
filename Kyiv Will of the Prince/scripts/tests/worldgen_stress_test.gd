@@ -18,7 +18,7 @@ func _initialize() -> void:
 	var failures: Array[String] = []
 	var counters := {
 		"stage_failed": 0, "no_gates": 0, "no_towers": 0, "no_buildings": 0,
-		"water_near_walls": 0,
+		"water_near_walls": 0, "gate_tiles_broken": 0, "square_towers": 0,
 	}
 	var shapes := {}
 	for size: Vector2i in SIZES:
@@ -41,6 +41,16 @@ func _initialize() -> void:
 			if map.gate_cells.size() != 2:
 				counters["no_gates"] += 1
 				failures.append("сид %d: нет ворот (%s)" % [seed_value, map.castle_shape])
+			var gate_ok := true
+			for gate_cell in map.gate_cells + map.inner_gate_cells:
+				if map.get_tile(gate_cell.x, gate_cell.y) != WorldMap.Tile.GATE:
+					gate_ok = false
+			if not gate_ok:
+				counters["gate_tiles_broken"] += 1
+				failures.append("сид %d: клетки ворот затёрты (%s)" % [seed_value, map.castle_shape])
+			for tower: Dictionary in map.towers:
+				if str(tower.get("kind", "")) == "square_wood" and not bool(tower.get("gate_support", false)):
+					counters["square_towers"] += 1
 			if map.towers.is_empty():
 				counters["no_towers"] += 1
 				failures.append("сид %d: нет башен (%s)" % [seed_value, map.castle_shape])

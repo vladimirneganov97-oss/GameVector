@@ -75,6 +75,8 @@ func _ready() -> void:
 			get_node(MAIN_MENU_BUTTON_PATH + "ExitButton") as Button, "red")
 	modal_shade = get_node("ModalShade")
 	day_clock_label = get_node("MainPanel/Margin/Layout/DayClockLabel")
+	# Фон теперь — картина, смены времени суток нет, поэтому часы скрыты.
+	day_clock_label.hide()
 	loading_overlay = get_node("LoadingOverlay")
 	loading_progress = get_node("LoadingOverlay/Center/LoadingPanel/Margin/Layout/ProgressBar")
 	loading_status_label = get_node("LoadingOverlay/Center/LoadingPanel/Margin/Layout/StatusLabel")

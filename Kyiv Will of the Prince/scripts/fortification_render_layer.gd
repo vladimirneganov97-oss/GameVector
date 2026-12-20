@@ -6,6 +6,8 @@ enum Part { WALLS, GATES, TOWERS, SELECTION }
 
 const FortificationSystem = preload("res://scripts/worldgen/fortification_system.gd")
 const WALL_TILE_LENGTH := FortificationSystem.WALL_THICKNESS
+## Каменная круглая башня целиком из камня (в атласе у неё деревянный люк). Если файла нет — берём кадр атласа.
+const STONE_ROUND_TOWER_PATH := "res://Textures/Buildings/Walls/Legacy/tower_stone_round_1x.png"
 
 var world_map: WorldMap
 var structures_texture: Texture2D
@@ -58,16 +60,17 @@ func _draw_gate_selection() -> void:
 		return
 	var gatehouse: Dictionary = world_map.fortification_gatehouses[
 			selected_gatehouse_index]
+	var gate_thickness := FortificationSystem.WALL_THICKNESS * 1.44
 	var width := float(gatehouse.get("width", FortificationSystem.GATE_WIDTH)) \
-			+ FortificationSystem.WALL_THICKNESS * 2.0
+			+ gate_thickness * 2.0
 	var tangent: Vector2 = gatehouse.get("tangent", Vector2.RIGHT)
 	var frame_color := Color(1.0, 0.79, 0.29, 1.0)
-	if not gatehouse.has("outer_center") or not gatehouse.has("inner_center"):
+	if not gatehouse.has("outer_center"):
 		return
 	var outer: Vector2 = gatehouse["outer_center"]
-	var inner: Vector2 = gatehouse["inner_center"]
-	var height := outer.distance_to(inner)
-	var center: Vector2 = outer.lerp(inner, 0.5)
+	# Плоские ворота: рамка выделения охватывает весь барбакан, а не только две клетки проёма.
+	var height := gate_thickness + 12.0
+	var center: Vector2 = outer
 	draw_set_transform(center, tangent.angle(), Vector2.ONE)
 	draw_rect(Rect2(-width * 0.5 - 4.0, -height * 0.5 - 4.0,
 			width + 8.0, height + 8.0), frame_color, false, 3.0)
@@ -103,6 +106,18 @@ func _draw_wall_segment(segment: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
+var _stone_round_tower_texture: Texture2D
+var _stone_round_tower_checked := false
+
+
+func _stone_round_tower() -> Texture2D:
+	if not _stone_round_tower_checked:
+		_stone_round_tower_checked = true
+		if ResourceLoader.exists(STONE_ROUND_TOWER_PATH):
+			_stone_round_tower_texture = load(STONE_ROUND_TOWER_PATH)
+	return _stone_round_tower_texture
+
+
 func _draw_tower(tower: Dictionary) -> void:
 	if bool(tower.get("gate_support", false)):
 		return
@@ -134,7 +149,11 @@ func _draw_tower(tower: Dictionary) -> void:
 		else:
 			draw_texture_rect(stone_square_tower_texture, destination, false)
 	else:
-		_draw_atlas_tower("tower_exp/round", destination)
+		var stone_round := _stone_round_tower()
+		if stone_round != null:
+			draw_texture_rect(stone_round, destination, false)
+		else:
+			_draw_atlas_tower("tower_exp/round", destination)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -146,40 +165,47 @@ func _draw_atlas_tower(key: String, destination: Rect2) -> void:
 	draw_texture_rect_region(structures_texture, destination, source)
 
 
+## Ворота рисуются только текстурой барбакана — створки «спрятаны» внутри неё, закрытие
+## работает логически (проходимость, урон), но на экране не меняется.
+## Барбакан режется на три части: две воротные башни — квадраты ровно в толщину стены,
+## центр растягивается на ширину проёма. Так ворота стыкуются со стенами вровень.
 func _draw_gatehouse(gatehouse: Dictionary) -> void:
 	var level := int(gatehouse.get("material_tier", gatehouse.get("level",
 			FortificationSystem.MaterialTier.WOOD)))
-	var state := "open" if bool(gatehouse.get("open", true)) else "closed"
 	var gatehouse_texture := wood_gatehouse_texture if \
 			level < FortificationSystem.MaterialTier.STONE else stone_gatehouse_texture
 	if gatehouse_texture == null:
 		push_error("FortificationRenderLayer: не загружен спрайт барбакана")
 		return
-	var tangent: Vector2 = gatehouse["tangent"]
-	var segment_width := float(gatehouse.get("width", FortificationSystem.GATE_WIDTH))
-	var sprite_width := segment_width + FortificationSystem.WALL_THICKNESS * 2.0
 	var texture_size := gatehouse_texture.get_size()
-	if texture_size.x <= 0.0 or texture_size.y <= 0.0:
-		push_error("FortificationRenderLayer: некорректный размер спрайта барбакана")
+	if texture_size.x <= 0.0 or texture_size.y <= 0.0 \
+			or not gatehouse.has("outer_center") or not gatehouse.has("tangent"):
 		return
-	var sprite_size := Vector2(sprite_width,
-			sprite_width * texture_size.y / texture_size.x)
-	var frame_key := "gate_std/wood_%s" % state if \
-			level < FortificationSystem.MaterialTier.STONE \
-			else "gate_std/reinforced_%s" % state
-	if not frames.has(frame_key):
-		push_error("FortificationRenderLayer: отсутствует кадр створок %s" % frame_key)
-		return
-	var gate_frame: Rect2 = frames[frame_key]
-	var gate_size := Vector2(sprite_size.x / 3.0,
-			sprite_size.x / 3.0 * gate_frame.size.y / gate_frame.size.x)
-	if not gatehouse.has("outer_center") or not gatehouse.has("inner_center"):
-		return
-	var center: Vector2 = gatehouse["outer_center"].lerp(
-			gatehouse["inner_center"], 0.5)
+	var tangent: Vector2 = gatehouse["tangent"]
+	var opening := float(gatehouse.get("width", FortificationSystem.GATE_WIDTH))
+	var thickness := FortificationSystem.WALL_THICKNESS * 1.44  # +20% ещё раз визуально (итого ×1.44)
+	var third := texture_size.x / 3.0
+	var center: Vector2 = gatehouse["outer_center"]
+	var is_open := bool(gatehouse.get("open", true))
 	draw_set_transform(center, tangent.angle(), Vector2.ONE)
-	draw_texture_rect(gatehouse_texture,
-			Rect2(-sprite_size * 0.5, sprite_size), false)
-	draw_texture_rect_region(structures_texture,
-			Rect2(-gate_size * 0.5, gate_size), gate_frame)
+	var source_height := texture_size.y
+	# Левая башня, проём, правая башня.
+	draw_texture_rect_region(gatehouse_texture,
+			Rect2(-opening * 0.5 - thickness, -thickness * 0.5, thickness, thickness),
+			Rect2(0.0, 0.0, third, source_height))
+	draw_texture_rect_region(gatehouse_texture,
+			Rect2(-opening * 0.5, -thickness * 0.5, opening, thickness),
+			Rect2(third, 0.0, third, source_height))
+	draw_texture_rect_region(gatehouse_texture,
+			Rect2(opening * 0.5, -thickness * 0.5, thickness, thickness),
+			Rect2(third * 2.0, 0.0, third, source_height))
+	# Визуальная решётка/створки при закрытых воротах.
+	if not is_open:
+		var bar_rect := Rect2(-opening * 0.5, -thickness * 0.14, opening, thickness * 0.28)
+		draw_rect(bar_rect, Color(0.18, 0.11, 0.07, 0.92), true)
+		var bar_count := 7
+		for bar_i in range(bar_count):
+			var bx := -opening * 0.5 + (float(bar_i) + 0.5) * (opening / float(bar_count))
+			draw_line(Vector2(bx, -thickness * 0.18), Vector2(bx, thickness * 0.18),
+					Color(0.28, 0.28, 0.30, 0.95), 2.5)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

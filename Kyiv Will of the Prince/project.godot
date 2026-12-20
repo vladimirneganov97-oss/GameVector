@@ -22,7 +22,7 @@ GameLogger="*res://scripts/logger.gd"
 MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
 Sfx="*res://scripts/audio_bank.gd"
 SettingsManager="*res://scripts/settings_manager.gd"
-NewAutoloadScript="*uid://mj8gib355fn1"
+NewAutoloadScript="uid://mj8gib355fn1"
 
 [display]
 

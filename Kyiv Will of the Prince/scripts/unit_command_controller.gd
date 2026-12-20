@@ -345,13 +345,36 @@ func set_formation(formation: StringName) -> void:
 	command_state_changed.emit()
 
 
+func _selection_centroid() -> Vector2:
+	var centroid := Vector2.ZERO
+	var count := 0
+	for unit in selected_units:
+		if is_instance_valid(unit):
+			centroid += unit.global_position
+			count += 1
+	return centroid / float(count) if count > 0 else Vector2.ZERO
+
+
+func _require_selection() -> bool:
+	_purge_dead()
+	if selected_units.is_empty():
+		game.status_label.text = "Сначала выделите отряд"
+		return false
+	return true
+
+
 func set_order(order: StringName) -> void:
 	_purge_dead()
 	for unit in selected_units:
 		if is_instance_valid(unit):
 			unit.order_mode = order
+			unit.move_destination_active = false
 			if order != &"garrison":
 				unit.garrison_point = Vector2.ZERO
+				unit.wall_entry_point = Vector2.ZERO
+				unit.wall_approach_point = Vector2.ZERO
+			if order in [&"search", &"stand_range", &"stop", &"garrison"]:
+				unit.set_shields_raised(false)
 	game.status_label.text = "Приказ: " + str(order)
 	command_state_changed.emit()
 
@@ -360,57 +383,76 @@ func set_order(order: StringName) -> void:
 
 ## «Защищать позиции»: стоят на месте, бьют только то, что подошло.
 func command_hold_position() -> void:
+	if not _require_selection():
+		return
 	set_order(&"hold")
 	game.hud.add_warning("🛡 Позиция держится — ждём врага")
 
 
 ## «Поиск и уничтожение»: сами находят и атакуют ближайшего врага.
 func command_search_destroy() -> void:
+	if not _require_selection():
+		return
 	set_order(&"search")
 	game.hud.add_warning("⚔ Поиск и уничтожение")
 
 
 ## «Стать на расстоянии»: стрелки держат дистанцию, отходят от напора.
 func command_stand_range() -> void:
+	if not _require_selection():
+		return
 	set_order(&"stand_range")
 	game.hud.add_warning("🏹 Держим дистанцию")
 
 
 ## «Встать в плотный строй»: квадрат в центре выделения.
 func command_form_tight() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	selected_formation = &"square"
-	var centroid := Vector2.ZERO
 	for unit in selected_units:
 		if is_instance_valid(unit):
-			centroid += unit.global_position
-	centroid /= float(selected_units.size())
-	_issue_move_order(centroid)
+			unit.set_shields_raised(false)
+			unit.garrison_point = Vector2.ZERO
+			unit.order_mode = &"hold"
+	_issue_move_order(_selection_centroid())
 	game.hud.add_warning("🧱 Плотный строй — квадрат!")
+	command_state_changed.emit()
 
 
-## «Растянуться»: линия; второй клик по карте — куда растянуться.
+## «Растянуться»: сразу строит линию вокруг центра отряда (ПКМ — перенести линию).
 func command_spread_line() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	selected_formation = &"line"
-	game.status_label.text = "Строй: линия — теперь клик по карте, чтобы растянуться"
-	game.hud.add_warning("↔ Выберите точку на карте, чтобы растянуться в линию")
+	for unit in selected_units:
+		if is_instance_valid(unit):
+			unit.set_shields_raised(false)
+			unit.garrison_point = Vector2.ZERO
+			unit.order_mode = &"hold"
+	_issue_move_order(_selection_centroid())
+	game.status_label.text = "Строй: линия (ПКМ по карте — перенести)"
+	game.hud.add_warning("↔ Отряд растянут в линию!")
+	command_state_changed.emit()
 
 
 ## «На стены»: поднимаются по башням и расходятся по периметру стен.
 func command_garrison_walls() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	var points: Array[Vector2] = game.wall_garrison_points(selected_units.size())
+	if points.is_empty():
+		game.status_label.text = "Стены недоступны"
+		return
 	for index in selected_units.size():
 		var unit := selected_units[index]
 		if is_instance_valid(unit):
-			unit.garrison_point = points[index]
+			unit.move_destination_active = false
+			unit.set_shields_raised(false)
+			unit.wall_descent_pending = false
+			unit.wall_entry_point = Vector2.ZERO
+			unit.wall_approach_point = Vector2.ZERO
+			unit.garrison_point = points[index % points.size()]
 			unit.order_mode = &"garrison"
 	game.status_label.text = "Гарнизон: на стены! (%d)" % selected_units.size()
 	game.hud.add_warning("🏰 Гарнизон на стены — по башням на периметр!")
@@ -419,16 +461,24 @@ func command_garrison_walls() -> void:
 
 ## «Сойти со стен»: спускаются к двору и снова в свободный поиск.
 func command_dismount_walls() -> void:
-	_purge_dead()
+	if not _require_selection():
+		return
+	var center: Vector2 = game.castle_center()
 	for unit in selected_units:
 		if is_instance_valid(unit):
 			unit.garrison_point = Vector2.ZERO
-			if unit.order_mode == &"garrison":
+			unit.wall_entry_point = Vector2.ZERO
+			unit.wall_approach_point = Vector2.ZERO
+			unit.set_shields_raised(false)
+			if unit.order_mode == &"garrison" or unit.order_mode == &"stop":
 				unit.order_mode = &"search"
-			var to_center: Vector2 = (game.castle_center() - unit.global_position).normalized()
+			var to_center: Vector2 = (center - unit.global_position).normalized()
+			if to_center == Vector2.ZERO:
+				to_center = Vector2.DOWN
 			unit.move_destination = unit.global_position + to_center * 56.0
 			unit.move_destination_active = true
 	game.status_label.text = "Гарнизон сошёл со стен"
+	game.hud.add_warning("⬇ Спуск со стен к двору")
 	command_state_changed.emit()
 
 
@@ -436,28 +486,37 @@ func command_dismount_walls() -> void:
 func command_toggle_gate() -> void:
 	game.toggle_gate()
 	gate_selection_changed.emit()
+	command_state_changed.emit()
 
 
 ## «Стена копий»: копейщики/щитоносцы встают плотным фронтом со щитами.
 func command_pike_wall() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	set_formation(&"shields")
-	set_order(&"hold")
+	for unit in selected_units:
+		if is_instance_valid(unit):
+			unit.garrison_point = Vector2.ZERO
+			unit.order_mode = &"hold"
+			unit.set_shields_raised(true)
+	_issue_move_order(_selection_centroid())
+	game.status_label.text = "Строй: стена копий и щитов"
 	game.hud.add_warning("🛡 Стена копий и щитов!")
+	command_state_changed.emit()
 
 
 ## «Рассыпаться»: распустить строй и перейти в свободный поиск.
 func command_break_ranks() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	selected_formation = &"line"
 	for unit in selected_units:
 		if is_instance_valid(unit):
+			unit.move_destination_active = false
 			unit.set_shields_raised(false)
 			unit.garrison_point = Vector2.ZERO
+			unit.wall_entry_point = Vector2.ZERO
+			unit.wall_approach_point = Vector2.ZERO
 			unit.order_mode = &"search"
 	game.status_label.text = "Отряд рассыпался в свободный поиск"
 	game.hud.add_warning("💨 Ряды рассыпаны")
@@ -466,8 +525,7 @@ func command_break_ranks() -> void:
 
 ## «Огонь»: переключить разрешение на стрельбу по усмотрению.
 func command_toggle_fire() -> void:
-	_purge_dead()
-	if selected_units.is_empty():
+	if not _require_selection():
 		return
 	var any_firing := false
 	for unit in selected_units:
@@ -486,11 +544,15 @@ func command_toggle_fire() -> void:
 
 ## «Стоп»: мгновенно остановить отряд и отменить движение.
 func command_halt() -> void:
-	_purge_dead()
+	if not _require_selection():
+		return
 	for unit in selected_units:
 		if is_instance_valid(unit):
 			unit.move_destination_active = false
 			unit.garrison_point = Vector2.ZERO
+			unit.wall_entry_point = Vector2.ZERO
+			unit.wall_approach_point = Vector2.ZERO
+			unit.set_shields_raised(false)
 			unit.order_mode = &"stop"
 	game.status_label.text = "Отряд остановлен"
 	game.hud.add_warning("✋ Стоп!")
@@ -499,8 +561,10 @@ func command_halt() -> void:
 
 ## «Разделить»: оставить выделенной ровно половину текущего отряда.
 func command_split_selection() -> void:
-	_purge_dead()
+	if not _require_selection():
+		return
 	if selected_units.size() <= 1:
+		game.status_label.text = "Для разделения нужно выбрать минимум 2 юнита"
 		return
 	var keep_count := ceili(float(selected_units.size()) * 0.5)
 	for i in range(selected_units.size() - 1, keep_count - 1, -1):
@@ -509,4 +573,5 @@ func command_split_selection() -> void:
 			unit.set_selected(false)
 		selected_units.remove_at(i)
 	game.status_label.text = "Отряд разделён: выбрано %d" % selected_units.size()
+	game.hud.add_warning("✂ Отряд разделён: выбрано %d" % selected_units.size())
 	_update_selection_hud()

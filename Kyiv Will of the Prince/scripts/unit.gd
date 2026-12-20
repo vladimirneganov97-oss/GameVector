@@ -9,7 +9,7 @@ const LARGE_UNIT_NAVIGATION_RADIUS := 12.0
 const SEPARATION_REFRESH_INTERVAL := 0.12
 const RIVER_CROSSING_SPEED_MULT := 0.45
 const WALL_CLIMB_DELAY := 5.0
-const TOWER_CLIMB_DELAY := 1.5
+const TOWER_CLIMB_DELAY := 3.5
 const ENEMY_WALL_CLIMB_DELAY := 1.0
 const CLIMB_ROUTE_LOAD_PENALTY := 12000.0
 const SHALLOW_WATER_SPEED_MULT := 0.75
@@ -17,10 +17,10 @@ const RangedProjectileScene = preload("res://scenes/units/arrow_projectile.tscn"
 const PixelThemeScript = preload("res://scripts/pixel_art_theme.gd")
 const GameConfigScript = preload("res://scripts/game_config.gd")
 
-var target_rescan_interval := GameConfigScript.runtime_float(
-		"units/target_rescan_interval", TARGET_RESCAN_INTERVAL)
-var separation_refresh_interval := GameConfigScript.runtime_float(
-		"units/separation_refresh_interval", SEPARATION_REFRESH_INTERVAL)
+var target_rescan_interval := maxf(0.22, GameConfigScript.runtime_float(
+		"units/target_rescan_interval", TARGET_RESCAN_INTERVAL))
+var separation_refresh_interval := maxf(0.14, GameConfigScript.runtime_float(
+		"units/separation_refresh_interval", SEPARATION_REFRESH_INTERVAL))
 var unit_separation_radius := GameConfigScript.runtime_float(
 		"units/separation_radius", UNIT_SEPARATION_RADIUS)
 var min_unit_center_distance := GameConfigScript.runtime_float(
@@ -156,11 +156,18 @@ var path_cooldown := 0.0
 var path_request_pending := false
 var path_failed := false
 var path_failed_gate_open := true
+var path_revision := -1
+var path_gate_open := true
 var path_failed_allow_water := false
 var path_failed_revision := -1
 var separation_timer := 0.0
 var cached_separation := Vector2.ZERO
 var nearby_units_buffer: Array = []
+var _cached_game_ref_id := 0
+var _has_get_units_near_into := false
+var _has_get_units_near := false
+var _has_castle_center := false
+const MAX_SEPARATION_NEIGHBORS := 8
 ## Модификатор скорости атаки (прокачка «Боевой дух»).
 var cooldown_mult := 1.0
 var wall_archer_range_mult := 1.0
@@ -621,7 +628,7 @@ func _process(delta: float) -> void:
 			return
 		move_destination_active = false
 
-	if selected and shields_raised:
+	if shields_raised:
 		target = _acquire_target()
 		if target != null:
 			var range_squared := effective_range() ** 2
@@ -710,35 +717,58 @@ func find_target() -> BattleUnit:
 	var best: BattleUnit
 	var best_score := INF
 	var scan_radius := _target_scan_radius()
+	var max_dist_sq: float = scan_radius * scan_radius * 1.8
+	_sync_game_ref_cache()
 	var candidates: Array
-	var castle_position := Vector2.ZERO
-	if game_ref != null and (game_ref.has_method("get_units_near_into")
-			or game_ref.has_method("get_units_near")):
+	if _has_get_units_near_into or _has_get_units_near:
 		candidates = _get_nearby_units(global_position, scan_radius)
 	else:
 		candidates = get_tree().get_nodes_in_group("battle_units")
-	if faction == &"defender" and game_ref != null \
-			and game_ref.has_method("castle_center"):
-		castle_position = game_ref.castle_center()
+	var castle_position: Vector2 = game_ref.castle_center() \
+			if faction == &"defender" and _has_castle_center else Vector2.ZERO
+	var my_pos := global_position
 	for other in candidates:
-		if not is_instance_valid(other) or other == self:
+		if other == self or not is_instance_valid(other):
 			continue
-		if other is BattleUnit and _is_valid_target(other):
-			var score := _target_score(other, castle_position)
-			if score < best_score:
-				best = other
-				best_score = score
+		if not other is BattleUnit:
+			continue
+		var cand: BattleUnit = other as BattleUnit
+		if cand.faction == faction or cand.v2_dying >= 0.0 or cand.climbing_wall:
+			continue
+		if my_pos.distance_squared_to(cand.global_position) > max_dist_sq:
+			continue
+		var score: float = _target_score(cand, castle_position)
+		if score < best_score:
+			best = cand
+			best_score = score
 	return best
+
+
+func _sync_game_ref_cache() -> void:
+	if game_ref == null:
+		_cached_game_ref_id = 0
+		_has_get_units_near_into = false
+		_has_get_units_near = false
+		_has_castle_center = false
+		return
+	var ref_id: int = game_ref.get_instance_id()
+	if ref_id == _cached_game_ref_id:
+		return
+	_cached_game_ref_id = ref_id
+	_has_get_units_near_into = game_ref.has_method("get_units_near_into")
+	_has_get_units_near = game_ref.has_method("get_units_near")
+	_has_castle_center = game_ref.has_method("castle_center")
 
 
 func _get_nearby_units(center: Vector2, radius: float) -> Array:
 	nearby_units_buffer.clear()
 	if game_ref == null:
 		return nearby_units_buffer
-	if game_ref.has_method("get_units_near_into"):
-		game_ref.call("get_units_near_into", center, radius, nearby_units_buffer)
+	_sync_game_ref_cache()
+	if _has_get_units_near_into:
+		game_ref.get_units_near_into(center, radius, nearby_units_buffer)
 		return nearby_units_buffer
-	if game_ref.has_method("get_units_near"):
+	if _has_get_units_near:
 		return game_ref.get_units_near(center, radius)
 	return nearby_units_buffer
 
@@ -757,9 +787,10 @@ func _acquire_target(force_rescan: bool = false) -> BattleUnit:
 	var candidate := find_target()
 	if candidate == null:
 		return target
-	if is_instance_valid(target) and _is_valid_target(target):
-		var current_score := _target_score(target, _castle_position_for_targeting())
-		var candidate_score := _target_score(candidate, _castle_position_for_targeting())
+	if is_instance_valid(target):
+		var castle_pos: Vector2 = _castle_position_for_targeting()
+		var current_score := _target_score(target, castle_pos)
+		var candidate_score := _target_score(candidate, castle_pos)
 		if candidate != target and candidate_score >= current_score * 0.84:
 			return target
 	target = candidate
@@ -783,7 +814,8 @@ func _target_scan_radius() -> float:
 
 
 func _castle_position_for_targeting() -> Vector2:
-	if game_ref != null and game_ref.has_method("castle_center"):
+	_sync_game_ref_cache()
+	if _has_castle_center:
 		return game_ref.castle_center()
 	return Vector2.ZERO
 
@@ -923,7 +955,9 @@ func _step_toward(point: Vector2, delta: float) -> void:
 			and path_failed_revision == wm.navigation_revision:
 		return
 	var route_is_current := not path_waypoints.is_empty() \
-			and path_goal.distance_squared_to(point) <= 56.0 * 56.0
+			and path_goal.distance_squared_to(point) <= 56.0 * 56.0 \
+			and (wm == null or path_revision == wm.navigation_revision) \
+			and path_gate_open == gate_open
 	if not route_is_current:
 		# Проверяем прямую видимость только при создании/смене маршрута,
 		# а не повторяем дорогой проход по всей сетке каждый кадр.
@@ -952,8 +986,10 @@ func _step_toward(point: Vector2, delta: float) -> void:
 
 func _separated_direction(desired: Vector2, delta: float) -> Vector2:
 	var direction := desired.normalized()
-	if game_ref == null or (not game_ref.has_method("get_units_near_into")
-			and not game_ref.has_method("get_units_near")):
+	if game_ref == null:
+		return direction
+	_sync_game_ref_cache()
+	if not _has_get_units_near_into and not _has_get_units_near:
 		return direction
 	separation_timer -= delta
 	if separation_timer <= 0.0:
@@ -969,25 +1005,33 @@ func _separated_direction(desired: Vector2, delta: float) -> Vector2:
 
 func _calculate_separation() -> Vector2:
 	var separation := Vector2.ZERO
-	for ally in _get_nearby_units(global_position, unit_separation_radius):
+	var radius := unit_separation_radius
+	var radius_sq := radius * radius
+	var inv_radius := 1.0 / maxf(radius, 0.001)
+	var my_pos := global_position
+	var checked := 0
+	for ally in _get_nearby_units(my_pos, radius):
+		if checked >= MAX_SEPARATION_NEIGHBORS:
+			break
 		if ally == self:
 			continue
 		if not ally is BattleUnit or ally.climbing_wall \
 				or ally.height_layer != height_layer:
 			continue
-		var away: Vector2 = global_position - ally.global_position
+		var away: Vector2 = my_pos - ally.global_position
 		var distance_squared := away.length_squared()
-		if distance_squared >= unit_separation_radius * unit_separation_radius:
+		if distance_squared >= radius_sq:
 			continue
 		if distance_squared < 0.001:
 			var id_difference: int = get_instance_id() - ally.get_instance_id()
 			var angle := float(abs(id_difference) % 360) * TAU / 360.0
 			if id_difference < 0:
 				angle += PI
-			away = Vector2.RIGHT.rotated(angle)
+			separation += Vector2.RIGHT.rotated(angle)
 		else:
-			away = away.normalized()
-		separation += away * (1.0 - sqrt(distance_squared) / unit_separation_radius)
+			var dist := sqrt(distance_squared)
+			separation += (away / dist) * (1.0 - dist * inv_radius)
+		checked += 1
 	return separation
 
 
@@ -1298,6 +1342,8 @@ func resolve_path_request() -> void:
 	path_failed_revision = wm.navigation_revision
 	var found := wm.find_path_world(global_position, path_goal,
 			path_failed_gate_open, path_failed_allow_water)
+	path_revision = wm.navigation_revision
+	path_gate_open = path_failed_gate_open
 	if not found.is_empty():
 		path_waypoints = _compress_path(found, global_position)
 		path_index = 0
@@ -1387,11 +1433,12 @@ func _can_move_without_crossing(destination: Vector2) -> bool:
 	if movement.length_squared() < 0.001:
 		return true
 	var wm: WorldMap = game_ref.world_map if game_ref.get("world_map") != null else null
-	if wm != null and not wm.navigation_segment_passable(global_position,
-			destination, navigation_collision_radius(),
-			bool(game_ref.get("gate_open")), on_wall or climbing_wall,
-			faction == &"enemy"):
-		return false
+	if wm != null and movement.length_squared() > float(WorldMap.NAV_CELL_SIZE * WorldMap.NAV_CELL_SIZE):
+		if not wm.navigation_segment_passable(global_position,
+				destination, navigation_collision_radius(),
+				bool(game_ref.get("gate_open")), on_wall or climbing_wall,
+				faction == &"enemy"):
+			return false
 	if not game_ref.has_method("get_units_near_into") \
 			and not game_ref.has_method("get_units_near"):
 		return true
@@ -1455,12 +1502,24 @@ func _update_wall_state() -> void:
 	wall_state_cell = cell
 	wall_state_revision = wm.navigation_revision
 	var tile: int = wm.get_tile(cell.x, cell.y)
-	on_wall = tile == WorldMap.Tile.WALL or tile == WorldMap.Tile.GATE
+	# Наземные юниты, идущие через открытые ворота, НЕ должны подниматься на стену.
+	on_wall = tile == WorldMap.Tile.WALL or (on_wall and tile == WorldMap.Tile.GATE)
 
 
 ## ---------- Процедурная анимация ----------
 
+func _is_on_screen() -> bool:
+	if game_ref == null:
+		return true
+	var rect: Rect2 = game_ref.camera_visible_rect
+	if rect.size.x <= 0.0:
+		return true
+	return rect.has_point(global_position)
+
+
 func _tick_visuals(delta: float) -> void:
+	if v2_dying < 0.0 and not climbing_wall and not selected and not _is_on_screen():
+		return
 	if unit_sprite == null:
 		return
 	if v2_dying >= 0.0:
@@ -1605,7 +1664,7 @@ func _tick_garrison(delta: float) -> void:
 				return
 			wall_entry_point = route["climb"]
 			wall_approach_point = route["approach"]
-		if global_position.distance_squared_to(wall_approach_point) > 144.0:
+		if global_position.distance_squared_to(wall_approach_point) > 1296.0:
 			_step_toward(wall_approach_point, delta)
 			return
 		if wall_route_retry_timer > 0.0:
@@ -1646,7 +1705,11 @@ func nearest_climb_route(from_point: Vector2) -> Dictionary:
 	var best_available_distance := INF
 	var assigned_routes: Dictionary = {}
 	if is_inside_tree():
-		for other in get_tree().get_nodes_in_group("battle_units"):
+		_sync_game_ref_cache()
+		var nearby_climbers: Array = _get_nearby_units(from_point, 320.0) \
+				if (_has_get_units_near_into or _has_get_units_near) \
+				else get_tree().get_nodes_in_group("battle_units")
+		for other in nearby_climbers:
 			if not other is BattleUnit or other == self \
 					or other.on_wall or other.climbing_wall \
 					or other.wall_entry_point == Vector2.ZERO:
@@ -1663,14 +1726,29 @@ func nearest_climb_route(from_point: Vector2) -> Dictionary:
 		if tile != WorldMap.Tile.WALL \
 				or (not is_tower and not wm.is_wall_climb_cell(climb_cell)):
 			continue
-		if faction != &"enemy" and not is_tower \
+		# Защитники предпочитают башни, но могут подниматься и по стене напрямую
+		if faction != &"enemy" and not is_tower and not inside_castle \
 				and (map_renderer == null or not map_renderer.siege_ladders.has(climb_cell)):
 			continue
 		if is_tower:
 			var approach: Vector2 = wm.tower_entry_point(climb_cell,
 					inside_castle, navigation_collision_radius())
-			if approach == Vector2.ZERO or not _tile_passable(approach):
+			if approach == Vector2.ZERO:
 				continue
+			if not _tile_passable(approach):
+				var outward: Vector2 = (climb - wm.castle_center_world()).normalized()
+				if outward.length_squared() == 0.0:
+					outward = Vector2.DOWN
+				var side: float = -1.0 if inside_castle else 1.0
+				var fallback_found := false
+				for mult in [1.45, 1.85, 2.25]:
+					var probe: Vector2 = climb + outward * side * (WorldMap.TILE_SIZE * float(mult))
+					if _tile_passable(probe):
+						approach = probe
+						fallback_found = true
+						break
+				if not fallback_found:
+					approach = wm.nearest_passable_world(approach, bool(game_ref.get("gate_open")))
 			var distance := from_point.distance_squared_to(approach) + route_penalty
 			if map_renderer != null \
 					and map_renderer.is_climb_cell_busy(climb_cell, self):
@@ -1753,23 +1831,26 @@ func _climb_onto_wall(point: Vector2, delay: float = WALL_CLIMB_DELAY) -> bool:
 		var approach_inside: bool = wm.is_tower_inner_side(cell, global_position)
 		var doorway: Vector2 = wm.tower_entry_point(cell, approach_inside,
 				navigation_collision_radius())
-		var doorway_limit := navigation_collision_radius() + WorldMap.TILE_SIZE
+		var doorway_limit: float = navigation_collision_radius() + WorldMap.TILE_SIZE * 2.2
 		if doorway == Vector2.ZERO \
 				or global_position.distance_squared_to(doorway) \
 						> doorway_limit * doorway_limit:
 			return false
-	if not _tile_passable(global_position):
+	elif not _tile_passable(global_position):
 		return false
 	if not is_tower and not map_renderer.siege_ladders.has(cell):
-		if faction != &"enemy" or not game_ref.has_method("deploy_siege_ladder"):
-			return false
-		game_ref.deploy_siege_ladder(cell, approach_cell)
-		if not map_renderer.siege_ladders.has(cell):
-			return false
-	if not map_renderer.try_claim_climb_cell(cell, self):
+		var defender_inside: bool = faction != &"enemy" and wm.castle_contains_cell(approach_cell)
+		if not defender_inside:
+			if faction != &"enemy" or not game_ref.has_method("deploy_siege_ladder"):
+				return false
+			game_ref.deploy_siege_ladder(cell, approach_cell)
+			if not map_renderer.siege_ladders.has(cell):
+				return false
+	# В башню может зайти несколько юнитов сразу — они исчезают внутри на 3–4 сек
+	if not is_tower and not map_renderer.try_claim_climb_cell(cell, self):
 		return false
 	climbing_wall = true
-	wall_climb_duration = TOWER_CLIMB_DELAY if is_tower else maxf(delay, 0.001)
+	wall_climb_duration = randf_range(3.0, 4.0) if is_tower else maxf(delay, 0.001)
 	wall_climb_remaining = wall_climb_duration
 	wall_climb_progress = 0.0
 	wall_climb_cell = cell
@@ -1808,8 +1889,8 @@ func _tick_wall_climb(delta: float) -> void:
 			or absi(approach_offset.x) + absi(approach_offset.y) == 1
 	var can_finish_climb: bool = has_valid_approach and (
 			is_tower or (wm.is_wall_climb_cell(wall_climb_cell)
-					and map_renderer != null
-					and map_renderer.siege_ladders.has(wall_climb_cell)))
+					and ((map_renderer != null and map_renderer.siege_ladders.has(wall_climb_cell))
+							or (faction != &"enemy" and wm.castle_contains_cell(wall_climb_approach_cell)))))
 	if not can_finish_climb:
 		if map_renderer != null:
 			map_renderer.release_climb_cell(wall_climb_cell, self)
@@ -1845,13 +1926,13 @@ func _tick_wall_climb(delta: float) -> void:
 			_tick_visuals(delta)
 			return
 		var tower_top := wm.to_world(wall_climb_cell)
-		if not _can_move_without_crossing(tower_top):
-			return
 		global_position = tower_top
 		on_wall = true
 		climbing_wall = false
 		wall_climb_via_tower = false
 		visible = true
+		if map_renderer != null:
+			map_renderer.release_climb_cell(wall_climb_cell, self)
 		if wall_exit_after_climb:
 			wall_exit_after_climb = false
 			wall_descent_pending = true
@@ -1893,7 +1974,7 @@ func _tick_scale_wall(delta: float, target: BattleUnit = null) -> void:
 				return
 			wall_entry_point = route["climb"]
 			wall_approach_point = route["approach"]
-		if global_position.distance_squared_to(wall_approach_point) > 144.0:
+		if global_position.distance_squared_to(wall_approach_point) > 1296.0:
 			_step_toward(wall_approach_point, delta)
 			return
 		var climb_multiplier := 1.0

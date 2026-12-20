@@ -62,6 +62,7 @@ var morale_bar: ProgressBar
 var morale_label: Label
 var fortification_bar: ProgressBar
 var fortification_label: Label
+var fortification_upgrade_button: Button
 var opk_value_label: Label
 var selection_summary_panel: PanelContainer
 var selection_summary_icon: TextureRect
@@ -74,6 +75,7 @@ var gate_shut_button: Button
 var gate_upgrade_button: Button
 var gate_select_button: Button
 var fire_command_label: Label
+var gate_command_label: Label
 var game_time_label: Label
 var right_action_panel: PanelContainer
 var right_action_layout: VBoxContainer
@@ -705,6 +707,19 @@ func _build_top_bar_gauges() -> void:
 	var fortification_panel := _create_top_bar_gauge("Укрепления")
 	fortification_label = fortification_panel.get_node("Layout/Header/Value") as Label
 	fortification_bar = fortification_panel.get_node("Layout/Bar") as ProgressBar
+	fortification_upgrade_button = Button.new()
+	fortification_upgrade_button.text = "▲ Камень"
+	fortification_upgrade_button.custom_minimum_size = Vector2(118.0, 16.0)
+	fortification_upgrade_button.add_theme_font_size_override("font_size", 10)
+	fortification_upgrade_button.tooltip_text = (
+			"Улучшить все стены, башни и ворота до камня.\nЦена: %d дерева, %d камня, %d золота" % [
+			FortificationSystem.UPGRADE_COST["wood"],
+			FortificationSystem.UPGRADE_COST["stone"],
+			FortificationSystem.UPGRADE_COST["gold"],
+	])
+	PixelThemeScript.apply_button_skin(fortification_upgrade_button, "gold")
+	fortification_upgrade_button.pressed.connect(_upgrade_fortifications_to_stone)
+	fortification_panel.get_node("Layout").add_child(fortification_upgrade_button)
 	top_bar_center.add_child(fortification_panel)
 
 
@@ -905,6 +920,9 @@ func _update_selection_summary(commands: UnitCommandController) -> void:
 	_set_label_value(selection_summary_label, summary)
 	_set_label_value(fire_command_label,
 			"Огонь: да" if all_fire else "Огонь: нет")
+	var gate_is_open := bool(game.get("gate_open"))
+	_set_label_value(gate_command_label,
+			"Ворота: откр." if gate_is_open else "Ворота: закр.")
 
 
 func _refresh_gate_panel() -> void:
@@ -931,6 +949,32 @@ func _refresh_gate_panel() -> void:
 				game.world_map, game.resources)
 
 
+## Кнопка в панели «Укрепления»: улучшает сразу все деревянные стены, башни и ворота до камня.
+func _upgrade_fortifications_to_stone() -> void:
+	if game == null or game.world_map == null:
+		return
+	if not FortificationSystem.upgrade_to_stone(game.world_map, game.resources):
+		add_warning("Для каменных укреплений нужно: %d дерева, %d камня, %d золота." % [
+				FortificationSystem.UPGRADE_COST["wood"],
+				FortificationSystem.UPGRADE_COST["stone"],
+				FortificationSystem.UPGRADE_COST["gold"],
+		])
+		return
+	game.update_ui()
+	if game.unit_commands != null and game.unit_commands.selected_gate_index >= 0:
+		_refresh_gate_panel()
+	_update_fortification_upgrade_button()
+
+
+func _update_fortification_upgrade_button() -> void:
+	if fortification_upgrade_button == null or game == null or game.world_map == null:
+		return
+	var is_stone: bool = game.world_map.fortification_level >= FortificationSystem.MaterialTier.STONE
+	fortification_upgrade_button.visible = not is_stone
+	fortification_upgrade_button.disabled = not FortificationSystem.can_upgrade_to_stone(
+			game.world_map, game.resources)
+
+
 func _update_top_bar_gauges() -> void:
 	if game == null or game.world_map == null \
 			or morale_bar == null or fortification_bar == null:
@@ -951,6 +995,7 @@ func _update_top_bar_gauges() -> void:
 	var health_ratio := current_hp / maximum_hp if maximum_hp > 0.0 else 0.0
 	_set_progress_value(fortification_bar, clampf(health_ratio, 0.0, 1.0))
 	_set_label_value(fortification_label, "Стены %d%%" % roundi(health_ratio * 100.0))
+	_update_fortification_upgrade_button()
 
 
 func _set_progress_value(bar: ProgressBar, value: float) -> void:
@@ -1159,6 +1204,8 @@ func _build_command_bar() -> void:
 		button.pressed.connect(command[3])
 		var label := item.get_node("Label") as Label
 		label.text = command[1]
+		if command_nodes[index] == "GateCommand":
+			gate_command_label = label
 	_add_command_button("Копья", "defend",
 			func(): game.unit_commands.command_pike_wall(), false,
 			"Стена копий", "white")
